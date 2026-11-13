@@ -1,0 +1,2 @@
+modelo,R2 OOS (%),IC de Spearman medio,t-stat IC (NW),% meses IC > 0,t Diebold-Mariano (>0 = peor que 0),p Diebold-Mariano,t Clark-West,p Clark-West (una cola)
+Random forest,-2.2770473976666095,-0.002394888653572511,-0.0953332513161092,51.162790697674424,2.6685043152270986,0.010781215075437901,0.2557858034821554,0.3996824246616004

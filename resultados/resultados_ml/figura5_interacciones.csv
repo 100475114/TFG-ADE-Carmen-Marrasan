@@ -1,0 +1,32 @@
+gb,gb,rf,rf
+par,importancia,par,importancia
+"(realized alpha lagged, alpha (intercept t-stat))",0.0,"(market beta t-stat, momentum beta t-stat)",0.0002605558178293226
+"(realized alpha lagged, total net assets)",0.0,"(market beta t-stat, value beta t-stat)",0.00021891964749669917
+"(realized alpha lagged, expense ratio)",0.0,"(invest. beta t-stat, R2)",0.00021399664869852026
+"(realized alpha lagged, age)",0.0,"(market beta t-stat, size beta t-stat)",0.00020948545971727082
+"(realized alpha lagged, flows)",0.0,"(value added, size beta t-stat)",0.00020715061226074985
+"(realized alpha lagged, manager tenure)",0.0,"(value added, momentum beta t-stat)",0.0001993563919432717
+"(realized alpha lagged, turnover ratio)",0.0,"(profit. beta t-stat, momentum beta t-stat)",0.0001968583285361109
+"(realized alpha lagged, vol. of flows)",0.0,"(invest. beta t-stat, momentum beta t-stat)",0.00018959667606375272
+"(realized alpha lagged, value added)",0.0,"(market beta t-stat, invest. beta t-stat)",0.00018906003154139982
+"(realized alpha lagged, market beta t-stat)",0.0,"(size beta t-stat, value beta t-stat)",0.00018793848871022058
+"(realized alpha lagged, profit. beta t-stat)",0.0,"(market beta t-stat, R2)",0.00018573653300405017
+"(realized alpha lagged, invest. beta t-stat)",0.0,"(momentum beta t-stat, R2)",0.0001815727956189628
+"(realized alpha lagged, size beta t-stat)",0.0,"(value added, market beta t-stat)",0.0001781723204965581
+"(realized alpha lagged, value beta t-stat)",0.0,"(flows, market beta t-stat)",0.00017816600531487758
+"(realized alpha lagged, momentum beta t-stat)",0.0,"(total net assets, value added)",0.00017786766324104177
+"(realized alpha lagged, R2)",0.0,"(invest. beta t-stat, size beta t-stat)",0.00017775201858126965
+"(alpha (intercept t-stat), total net assets)",0.0,"(value added, invest. beta t-stat)",0.0001746176517959121
+"(alpha (intercept t-stat), expense ratio)",0.0,"(profit. beta t-stat, R2)",0.00017411124960324938
+"(alpha (intercept t-stat), age)",0.0,"(size beta t-stat, momentum beta t-stat)",0.00017282901672969705
+"(alpha (intercept t-stat), flows)",0.0,"(value beta t-stat, R2)",0.00017282329496746377
+"(alpha (intercept t-stat), manager tenure)",0.0,"(value added, value beta t-stat)",0.00016761708331006802
+"(alpha (intercept t-stat), turnover ratio)",0.0,"(flows, profit. beta t-stat)",0.00016713704242567081
+"(alpha (intercept t-stat), vol. of flows)",0.0,"(market beta t-stat, profit. beta t-stat)",0.00016558967291306154
+"(alpha (intercept t-stat), value added)",0.0,"(value beta t-stat, momentum beta t-stat)",0.00016233286397836398
+"(alpha (intercept t-stat), market beta t-stat)",0.0,"(profit. beta t-stat, size beta t-stat)",0.00015976040247326663
+"(alpha (intercept t-stat), profit. beta t-stat)",0.0,"(realized alpha lagged, value added)",0.00015853277598030965
+"(alpha (intercept t-stat), invest. beta t-stat)",0.0,"(flows, value added)",0.00015552350609610594
+"(alpha (intercept t-stat), size beta t-stat)",0.0,"(total net assets, value beta t-stat)",0.0001554972910344425
+"(alpha (intercept t-stat), value beta t-stat)",0.0,"(value added, R2)",0.00015517731180139595
+"(alpha (intercept t-stat), momentum beta t-stat)",0.0,"(invest. beta t-stat, value beta t-stat)",0.00015419245693688386

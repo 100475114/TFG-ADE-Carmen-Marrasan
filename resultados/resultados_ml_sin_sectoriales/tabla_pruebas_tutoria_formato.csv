@@ -1,0 +1,29 @@
+prueba,tipo,cartera,FF3+MOM,FF5,FF5+MOM,FF5+MOM+LIQ
+Principal,Long-only (10 % superior),Gradient boosting,-0.285**,-0.293,-0.286,-0.533**
+,,,(0.131),(0.186),(0.186),(0.207)
+Principal,Long-only (10 % superior),Random forest,-0.395**,-0.335*,-0.348*,-0.619***
+,,,(0.170),(0.180),(0.182),(0.190)
+Principal,Long-only (10 % superior),Elastic net,-0.274**,-0.260,-0.232,-0.491***
+,,,(0.122),(0.165),(0.162),(0.166)
+Principal,Long-only (10 % superior),OLS,-0.242***,-0.249**,-0.212*,-0.405***
+,,,(0.075),(0.116),(0.109),(0.135)
+Principal,Long-only (10 % superior),Equally weighted,-0.173**,-0.113,-0.132,-0.301***
+,,,(0.066),(0.076),(0.079),(0.042)
+Principal,Long-only (10 % superior),Asset weighted,-0.090,-0.090*,-0.082,-0.183***
+,,,(0.069),(0.048),(0.049),(0.064)
+Principal,10 % inferior,Gradient boosting,0.303*,0.341***,0.319**,0.208
+,,,(0.172),(0.117),(0.127),(0.249)
+Principal,10 % inferior,Random forest,-0.081,-0.001,-0.032,-0.160
+,,,(0.177),(0.179),(0.185),(0.295)
+Principal,10 % inferior,Elastic net,-0.206,-0.119,-0.171,0.055
+,,,(0.199),(0.259),(0.243),(0.198)
+Principal,10 % inferior,OLS,0.009,0.044,0.001,0.202
+,,,(0.257),(0.264),(0.260),(0.223)
+Principal,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.588**,-0.634**,-0.605**,-0.742**
+,,,(0.248),(0.249),(0.257),(0.343)
+Principal,Larga-corta (10 % superior - 10 % inferior),Random forest,-0.314,-0.335,-0.317,-0.459
+,,,(0.331),(0.325),(0.335),(0.423)
+Principal,Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.068,-0.140,-0.061,-0.546*
+,,,(0.304),(0.410),(0.391),(0.282)
+Principal,Larga-corta (10 % superior - 10 % inferior),OLS,-0.251,-0.293,-0.212,-0.607**
+,,,(0.309),(0.363),(0.348),(0.221)

@@ -1,0 +1,17 @@
+tipo,cartera,FF3+MOM,FF5,FF5+MOM,FF5+MOM+LIQ
+Long-only (10 % superior),Gradient boosting menos OLS,-0.043,-0.045,-0.074,-0.128
+,,(0.089),(0.100),(0.107),(0.159)
+Long-only (10 % superior),Random forest menos OLS,-0.152,-0.087,-0.137,-0.214
+,,(0.152),(0.129),(0.131),(0.175)
+Long-only (10 % superior),Elastic net menos OLS,-0.032,-0.011,-0.020,-0.085
+,,(0.063),(0.060),(0.064),(0.063)
+Long-only (10 % superior),Equally weighted menos OLS,0.070,0.135**,0.080,0.104
+,,(0.067),(0.066),(0.060),(0.113)
+Long-only (10 % superior),Asset weighted menos OLS,0.153,0.159*,0.130,0.222**
+,,(0.093),(0.089),(0.086),(0.101)
+Larga-corta (10 % superior - 10 % inferior),Gradient boosting menos OLS,-0.337***,-0.341**,-0.393***,-0.135
+,,(0.112),(0.164),(0.144),(0.179)
+Larga-corta (10 % superior - 10 % inferior),Random forest menos OLS,-0.062,-0.042,-0.104,0.148
+,,(0.251),(0.259),(0.255),(0.288)
+Larga-corta (10 % superior - 10 % inferior),Elastic net menos OLS,0.184*,0.153,0.152,0.061
+,,(0.105),(0.101),(0.104),(0.117)

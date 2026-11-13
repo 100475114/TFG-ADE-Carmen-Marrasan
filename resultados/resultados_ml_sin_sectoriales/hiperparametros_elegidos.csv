@@ -1,0 +1,13 @@
+escenario,calibración,modelo,hiperparámetros,RMSE validación
+base,2023-01,Elastic net,"alpha = 1, lambda = 0.000277654",0.0184144513317736
+base,2023-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.8, subsample = 1, nrounds = 50",0.0186899806131484
+base,2023-01,Random forest,mtry = 2,0.0183692177859483
+base,2024-01,Elastic net,"alpha = 1, lambda = 0.000219714",0.0162139996411788
+base,2024-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.6, subsample = 1, nrounds = 50",0.0164045372537347
+base,2024-01,Random forest,mtry = 2,0.0166288656753908
+base,2025-01,Elastic net,"alpha = 1, lambda = 9.9426e-05",0.0162740858624711
+base,2025-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.6, subsample = 0.75, nrounds = 50",0.0164241508737382
+base,2025-01,Random forest,mtry = 2,0.0165291316966614
+base,2026-01,Elastic net,"alpha = 1, lambda = 0.0001599",0.0172338373826255
+base,2026-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.8, subsample = 0.5, nrounds = 50",0.0172269111465824
+base,2026-01,Random forest,mtry = 2,0.0173321607073632

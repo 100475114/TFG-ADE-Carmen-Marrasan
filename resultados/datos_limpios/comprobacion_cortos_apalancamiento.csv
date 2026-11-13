@@ -1,0 +1,14 @@
+isin,nombre,meses_con_dato,meses_corto>50,meses_largo>150,fraccion_meses,motivo_exclusion
+US8863644543,Noble Absolute Return ETF,12,7,0,0.583,opciones_o_cobertura
+US26923W2724,Tuttle Capital Space Industry IncBlstETF,7,4,0,0.571,opciones_o_cobertura
+US26923V4648,Tuttle Capital Memory Stack Inc BlastETF,4,2,0,0.5,opciones_o_cobertura
+US87975E7682,Tema Healthcare AI ETF,3,0,1,0.333,
+US87975E7500,Tema Memory ETF,4,0,1,0.25,
+US87975E7435,Tema Photonics & Optical ETF,4,0,1,0.25,
+US26923Y8075,Opportunistic Trader ETF,16,3,0,0.188,
+US00768Y4531,AdvisorShares Pure US Cannabis ETF,73,11,0,0.151,cannabis_o_psicodelicos
+US87975E7765,Tema Space Innovators ETF,7,0,1,0.143,
+US75526L6395,Twin Oak Strategic Solutions ETF,8,1,1,0.125,
+US82889N8891,Simplify Volt TSLA Revolution ETF,70,8,1,0.114,opciones_o_cobertura
+US82889N6242,Simplify Propel Opportunities ETF,44,3,4,0.091,
+US46144X4951,AXS Esoterica NextG Economy ETF,79,0,1,0.013,

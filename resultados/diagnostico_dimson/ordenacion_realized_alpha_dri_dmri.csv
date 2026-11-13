@@ -1,0 +1,4 @@
+rentabilidad,FF3+MOM,FF5,FF5+MOM,FF5+MOM+LIQ
+DRI (valor liquidativo),0.186 (0.251; 43 meses),0.396** (0.190; 43 meses),0.407** (0.189; 43 meses),0.199 (0.247; 35 meses)
+DMRI (precio de bolsa),0.230 (0.263; 43 meses),0.439** (0.192; 43 meses),0.452** (0.191; 43 meses),0.238 (0.242; 35 meses)
+DMRI menos medio spread por compraventa,0.024 (0.272; 43 meses),0.236 (0.207; 43 meses),0.241 (0.209; 43 meses),0.070 (0.247; 35 meses)

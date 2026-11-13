@@ -1,0 +1,2 @@
+modelo,R2 OOS (%),IC de Spearman medio,t-stat IC (NW),% meses IC > 0,t Diebold-Mariano (>0 = peor que 0),p Diebold-Mariano,t Clark-West,p Clark-West (una cola)
+Gradient boosting,-3.152518896528611,-0.015870148124360783,-0.7347633452096769,44.18604651162791,4.458821403823064,6.03852654962705e-05,-1.0093575907908559,0.8407084617687008

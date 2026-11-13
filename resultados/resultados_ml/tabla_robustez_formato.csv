@@ -1,0 +1,395 @@
+prueba,tipo,cartera,FF3+MOM,FF5,FF5+MOM,FF5+MOM+LIQ
+Principal,Long-only (10 % superior),Gradient boosting,-0.364,-0.241,-0.237,-0.751***
+,,,(0.282),(0.287),(0.283),(0.209)
+Principal,Long-only (10 % superior),Random forest,-0.302,-0.186,-0.186,-0.562***
+,,,(0.302),(0.236),(0.234),(0.166)
+Principal,Long-only (10 % superior),Elastic net,-0.270,-0.070,-0.038,-0.458***
+,,,(0.292),(0.226),(0.214),(0.155)
+Principal,Long-only (10 % superior),OLS,-0.197,-0.061,-0.010,-0.398**
+,,,(0.257),(0.191),(0.181),(0.158)
+Principal,Long-only (10 % superior),Equally weighted,-0.175***,-0.114,-0.127,-0.311***
+,,,(0.059),(0.075),(0.076),(0.044)
+Principal,Long-only (10 % superior),Asset weighted,-0.127*,-0.122**,-0.116**,-0.213**
+,,,(0.063),(0.045),(0.048),(0.080)
+Principal,10 % inferior,Gradient boosting,0.287,0.274,0.279,0.231
+,,,(0.236),(0.190),(0.202),(0.261)
+Principal,10 % inferior,Random forest,-0.404,-0.400**,-0.422**,-0.405
+,,,(0.243),(0.197),(0.202),(0.247)
+Principal,10 % inferior,Elastic net,-0.283,-0.308,-0.336,-0.141
+,,,(0.263),(0.285),(0.279),(0.274)
+Principal,10 % inferior,OLS,-0.259,-0.253,-0.295,-0.094
+,,,(0.255),(0.272),(0.266),(0.262)
+Principal,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.651,-0.515,-0.516,-0.982**
+,,,(0.469),(0.414),(0.415),(0.371)
+Principal,Larga-corta (10 % superior - 10 % inferior),Random forest,0.102,0.214,0.236,-0.157
+,,,(0.491),(0.393),(0.398),(0.359)
+Principal,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.013,0.238,0.298,-0.317
+,,,(0.537),(0.501),(0.481),(0.326)
+Principal,Larga-corta (10 % superior - 10 % inferior),OLS,0.062,0.192,0.285,-0.304
+,,,(0.487),(0.444),(0.426),(0.282)
+Cartera del 5 %,Long-only (5 % superior),Gradient boosting,-0.668,-0.579,-0.577,-1.292***
+,,,(0.403),(0.374),(0.379),(0.193)
+Cartera del 5 %,Long-only (5 % superior),Random forest,-0.471,-0.346,-0.325,-0.793***
+,,,(0.424),(0.281),(0.291),(0.214)
+Cartera del 5 %,Long-only (5 % superior),Elastic net,-0.145,0.050,0.110,-0.527**
+,,,(0.467),(0.354),(0.338),(0.218)
+Cartera del 5 %,Long-only (5 % superior),OLS,-0.127,0.006,0.061,-0.494***
+,,,(0.373),(0.278),(0.271),(0.164)
+Cartera del 5 %,5 % inferior,Gradient boosting,-0.047,-0.106,-0.091,-0.048
+,,,(0.304),(0.283),(0.289),(0.330)
+Cartera del 5 %,5 % inferior,Random forest,-0.345,-0.402*,-0.405,-0.307
+,,,(0.302),(0.237),(0.249),(0.307)
+Cartera del 5 %,5 % inferior,Elastic net,-0.614*,-0.652*,-0.684**,-0.497
+,,,(0.306),(0.345),(0.336),(0.403)
+Cartera del 5 %,5 % inferior,OLS,-0.439,-0.420,-0.449,-0.206
+,,,(0.273),(0.320),(0.319),(0.328)
+Cartera del 5 %,Larga-corta (5 % superior - 5 % inferior),Gradient boosting,-0.621,-0.473,-0.486,-1.244***
+,,,(0.681),(0.618),(0.624),(0.422)
+Cartera del 5 %,Larga-corta (5 % superior - 5 % inferior),Random forest,-0.126,0.057,0.080,-0.486
+,,,(0.648),(0.472),(0.496),(0.399)
+Cartera del 5 %,Larga-corta (5 % superior - 5 % inferior),Elastic net,0.469,0.702,0.794,-0.030
+,,,(0.723),(0.668),(0.641),(0.499)
+Cartera del 5 %,Larga-corta (5 % superior - 5 % inferior),OLS,0.312,0.426,0.509,-0.288
+,,,(0.613),(0.578),(0.567),(0.309)
+Cartera del 20 %,Long-only (20 % superior),Gradient boosting,-0.379**,-0.285,-0.296,-0.587***
+,,,(0.166),(0.202),(0.195),(0.180)
+Cartera del 20 %,Long-only (20 % superior),Random forest,-0.277,-0.194,-0.197,-0.501***
+,,,(0.190),(0.178),(0.179),(0.153)
+Cartera del 20 %,Long-only (20 % superior),Elastic net,-0.248,-0.109,-0.093,-0.385***
+,,,(0.183),(0.163),(0.155),(0.122)
+Cartera del 20 %,Long-only (20 % superior),OLS,-0.197,-0.086,-0.062,-0.385***
+,,,(0.178),(0.161),(0.156),(0.116)
+Cartera del 20 %,20 % inferior,Gradient boosting,0.199,0.202,0.203,0.129
+,,,(0.162),(0.133),(0.135),(0.200)
+Cartera del 20 %,20 % inferior,Random forest,-0.275*,-0.210*,-0.237*,-0.267*
+,,,(0.138),(0.119),(0.125),(0.145)
+Cartera del 20 %,20 % inferior,Elastic net,-0.025,-0.059,-0.078,-0.035
+,,,(0.195),(0.172),(0.168),(0.199)
+Cartera del 20 %,20 % inferior,OLS,-0.026,-0.026,-0.061,-0.006
+,,,(0.200),(0.162),(0.159),(0.152)
+Cartera del 20 %,Larga-corta (20 % superior - 20 % inferior),Gradient boosting,-0.578**,-0.487,-0.499*,-0.716**
+,,,(0.278),(0.293),(0.283),(0.330)
+Cartera del 20 %,Larga-corta (20 % superior - 20 % inferior),Random forest,-0.003,0.015,0.039,-0.234
+,,,(0.297),(0.270),(0.277),(0.268)
+Cartera del 20 %,Larga-corta (20 % superior - 20 % inferior),Elastic net,-0.224,-0.049,-0.014,-0.350
+,,,(0.365),(0.321),(0.308),(0.249)
+Cartera del 20 %,Larga-corta (20 % superior - 20 % inferior),OLS,-0.170,-0.060,-0.000,-0.378**
+,,,(0.361),(0.307),(0.298),(0.175)
+Newey-West con 3 retardos,Long-only (10 % superior),Gradient boosting,-0.364,-0.241,-0.237,-0.751***
+,,,(0.242),(0.272),(0.266),(0.225)
+Newey-West con 3 retardos,Long-only (10 % superior),Random forest,-0.302,-0.186,-0.186,-0.562*
+,,,(0.281),(0.275),(0.270),(0.312)
+Newey-West con 3 retardos,Long-only (10 % superior),Elastic net,-0.270,-0.070,-0.038,-0.458**
+,,,(0.236),(0.227),(0.227),(0.214)
+Newey-West con 3 retardos,Long-only (10 % superior),OLS,-0.197,-0.061,-0.010,-0.398*
+,,,(0.206),(0.191),(0.193),(0.198)
+Newey-West con 3 retardos,Long-only (10 % superior),Equally weighted,-0.175**,-0.114,-0.127,-0.311***
+,,,(0.084),(0.094),(0.088),(0.089)
+Newey-West con 3 retardos,Long-only (10 % superior),Asset weighted,-0.127,-0.122,-0.116,-0.213*
+,,,(0.083),(0.078),(0.084),(0.110)
+Newey-West con 3 retardos,10 % inferior,Gradient boosting,0.287,0.274,0.279,0.231
+,,,(0.266),(0.227),(0.238),(0.283)
+Newey-West con 3 retardos,10 % inferior,Random forest,-0.404,-0.400,-0.422,-0.405
+,,,(0.320),(0.276),(0.271),(0.300)
+Newey-West con 3 retardos,10 % inferior,Elastic net,-0.283,-0.308,-0.336,-0.141
+,,,(0.230),(0.248),(0.241),(0.271)
+Newey-West con 3 retardos,10 % inferior,OLS,-0.259,-0.253,-0.295,-0.094
+,,,(0.230),(0.240),(0.231),(0.259)
+Newey-West con 3 retardos,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.651,-0.515,-0.516,-0.982**
+,,,(0.423),(0.387),(0.383),(0.399)
+Newey-West con 3 retardos,Larga-corta (10 % superior - 10 % inferior),Random forest,0.102,0.214,0.236,-0.157
+,,,(0.518),(0.459),(0.457),(0.523)
+Newey-West con 3 retardos,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.013,0.238,0.298,-0.317
+,,,(0.419),(0.438),(0.426),(0.374)
+Newey-West con 3 retardos,Larga-corta (10 % superior - 10 % inferior),OLS,0.062,0.192,0.285,-0.304
+,,,(0.373),(0.379),(0.364),(0.300)
+Rentabilidad de mercado (DMRI),Long-only (10 % superior),Gradient boosting,-0.330,-0.203,-0.193,-0.693***
+,,,(0.284),(0.280),(0.274),(0.201)
+Rentabilidad de mercado (DMRI),Long-only (10 % superior),Random forest,-0.281,-0.159,-0.154,-0.526***
+,,,(0.315),(0.242),(0.241),(0.171)
+Rentabilidad de mercado (DMRI),Long-only (10 % superior),Elastic net,-0.229,-0.030,0.007,-0.406**
+,,,(0.305),(0.229),(0.217),(0.150)
+Rentabilidad de mercado (DMRI),Long-only (10 % superior),OLS,-0.156,-0.017,0.039,-0.370**
+,,,(0.270),(0.201),(0.190),(0.154)
+Rentabilidad de mercado (DMRI),Long-only (10 % superior),Equally weighted,-0.158**,-0.102,-0.113,-0.285***
+,,,(0.059),(0.074),(0.074),(0.044)
+Rentabilidad de mercado (DMRI),Long-only (10 % superior),Asset weighted,-0.124*,-0.121**,-0.114**,-0.203**
+,,,(0.064),(0.045),(0.049),(0.082)
+Rentabilidad de mercado (DMRI),10 % inferior,Gradient boosting,0.290,0.281,0.290,0.240
+,,,(0.241),(0.199),(0.211),(0.279)
+Rentabilidad de mercado (DMRI),10 % inferior,Random forest,-0.393,-0.397*,-0.413*,-0.383
+,,,(0.244),(0.199),(0.205),(0.251)
+Rentabilidad de mercado (DMRI),10 % inferior,Elastic net,-0.281,-0.314,-0.338,-0.145
+,,,(0.268),(0.288),(0.282),(0.278)
+Rentabilidad de mercado (DMRI),10 % inferior,OLS,-0.260,-0.256,-0.293,-0.088
+,,,(0.258),(0.275),(0.269),(0.262)
+Rentabilidad de mercado (DMRI),Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.620,-0.484,-0.483,-0.933**
+,,,(0.478),(0.416),(0.416),(0.381)
+Rentabilidad de mercado (DMRI),Larga-corta (10 % superior - 10 % inferior),Random forest,0.112,0.238,0.258,-0.143
+,,,(0.506),(0.405),(0.411),(0.361)
+Rentabilidad de mercado (DMRI),Larga-corta (10 % superior - 10 % inferior),Elastic net,0.052,0.284,0.346,-0.261
+,,,(0.553),(0.506),(0.487),(0.320)
+Rentabilidad de mercado (DMRI),Larga-corta (10 % superior - 10 % inferior),OLS,0.104,0.239,0.332,-0.282
+,,,(0.503),(0.456),(0.437),(0.270)
+DMRI menos medio spread por compraventa (costes de negociación),Long-only (10 % superior),Gradient boosting,-0.439*,-0.306,-0.303,-0.750***
+,,,(0.258),(0.259),(0.253),(0.206)
+DMRI menos medio spread por compraventa (costes de negociación),Long-only (10 % superior),Random forest,-0.431,-0.307,-0.308,-0.619***
+,,,(0.298),(0.225),(0.224),(0.172)
+DMRI menos medio spread por compraventa (costes de negociación),Long-only (10 % superior),Elastic net,-0.366,-0.175,-0.144,-0.474***
+,,,(0.261),(0.187),(0.180),(0.149)
+DMRI menos medio spread por compraventa (costes de negociación),Long-only (10 % superior),OLS,-0.299,-0.168,-0.120,-0.437***
+,,,(0.218),(0.149),(0.142),(0.157)
+DMRI menos medio spread por compraventa (costes de negociación),Long-only (10 % superior),Equally weighted,-0.170***,-0.114,-0.125*,-0.296***
+,,,(0.057),(0.072),(0.072),(0.045)
+DMRI menos medio spread por compraventa (costes de negociación),Long-only (10 % superior),Asset weighted,-0.128*,-0.125***,-0.118**,-0.206**
+,,,(0.064),(0.045),(0.049),(0.082)
+DMRI menos medio spread por compraventa (costes de negociación),Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.814*,-0.672*,-0.678*,-1.069***
+,,,(0.457),(0.393),(0.393),(0.378)
+DMRI menos medio spread por compraventa (costes de negociación),Larga-corta (10 % superior - 10 % inferior),Random forest,-0.124,0.002,0.016,-0.316
+,,,(0.486),(0.386),(0.393),(0.365)
+DMRI menos medio spread por compraventa (costes de negociación),Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.167,0.056,0.111,-0.393
+,,,(0.500),(0.452),(0.437),(0.310)
+DMRI menos medio spread por compraventa (costes de negociación),Larga-corta (10 % superior - 10 % inferior),OLS,-0.108,0.016,0.101,-0.407
+,,,(0.439),(0.395),(0.380),(0.266)
+Five-fold CV aleatoria (como el paper),Long-only (10 % superior),Gradient boosting,-0.353,-0.255,-0.256,-0.686***
+,,,(0.219),(0.234),(0.230),(0.203)
+Five-fold CV aleatoria (como el paper),Long-only (10 % superior),Random forest,-0.358,-0.228,-0.234,-0.647***
+,,,(0.270),(0.222),(0.221),(0.163)
+Five-fold CV aleatoria (como el paper),Long-only (10 % superior),Elastic net,-0.284,-0.097,-0.059,-0.475***
+,,,(0.274),(0.221),(0.208),(0.155)
+Five-fold CV aleatoria (como el paper),Long-only (10 % superior),OLS,-0.197,-0.061,-0.010,-0.398**
+,,,(0.257),(0.191),(0.181),(0.158)
+Five-fold CV aleatoria (como el paper),10 % inferior,Gradient boosting,0.138,0.097,0.093,0.134
+,,,(0.260),(0.199),(0.212),(0.220)
+Five-fold CV aleatoria (como el paper),10 % inferior,Random forest,-0.220,-0.138,-0.164,-0.362
+,,,(0.245),(0.195),(0.196),(0.249)
+Five-fold CV aleatoria (como el paper),10 % inferior,Elastic net,-0.244,-0.262,-0.287,-0.044
+,,,(0.283),(0.315),(0.310),(0.298)
+Five-fold CV aleatoria (como el paper),10 % inferior,OLS,-0.259,-0.253,-0.295,-0.094
+,,,(0.255),(0.272),(0.266),(0.262)
+Five-fold CV aleatoria (como el paper),Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.491,-0.353,-0.349,-0.820**
+,,,(0.438),(0.375),(0.379),(0.308)
+Five-fold CV aleatoria (como el paper),Larga-corta (10 % superior - 10 % inferior),Random forest,-0.139,-0.090,-0.070,-0.285
+,,,(0.414),(0.318),(0.322),(0.364)
+Five-fold CV aleatoria (como el paper),Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.040,0.165,0.227,-0.431
+,,,(0.534),(0.525),(0.505),(0.337)
+Five-fold CV aleatoria (como el paper),Larga-corta (10 % superior - 10 % inferior),OLS,0.062,0.192,0.285,-0.304
+,,,(0.487),(0.444),(0.426),(0.282)
+Con variables de ETFs (22 predictores),Long-only (10 % superior),Gradient boosting,-0.361,-0.245,-0.234,-0.716***
+,,,(0.246),(0.270),(0.265),(0.233)
+Con variables de ETFs (22 predictores),Long-only (10 % superior),Random forest,-0.150,-0.032,-0.024,-0.408**
+,,,(0.306),(0.224),(0.221),(0.193)
+Con variables de ETFs (22 predictores),Long-only (10 % superior),Elastic net,-0.213,-0.024,0.007,-0.434**
+,,,(0.282),(0.237),(0.225),(0.169)
+Con variables de ETFs (22 predictores),Long-only (10 % superior),OLS,-0.259,-0.148,-0.111,-0.542***
+,,,(0.245),(0.209),(0.203),(0.157)
+Con variables de ETFs (22 predictores),10 % inferior,Gradient boosting,0.043,0.008,-0.001,0.013
+,,,(0.230),(0.175),(0.183),(0.198)
+Con variables de ETFs (22 predictores),10 % inferior,Random forest,-0.309,-0.303,-0.308,-0.332
+,,,(0.215),(0.184),(0.194),(0.205)
+Con variables de ETFs (22 predictores),10 % inferior,Elastic net,-0.300,-0.339,-0.361,-0.163
+,,,(0.260),(0.285),(0.280),(0.285)
+Con variables de ETFs (22 predictores),10 % inferior,OLS,-0.141,-0.160,-0.190,-0.013
+,,,(0.270),(0.259),(0.262),(0.272)
+Con variables de ETFs (22 predictores),Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.404,-0.253,-0.233,-0.729**
+,,,(0.427),(0.392),(0.390),(0.331)
+Con variables de ETFs (22 predictores),Larga-corta (10 % superior - 10 % inferior),Random forest,0.159,0.271,0.284,-0.076
+,,,(0.484),(0.373),(0.381),(0.335)
+Con variables de ETFs (22 predictores),Larga-corta (10 % superior - 10 % inferior),Elastic net,0.087,0.315,0.368,-0.271
+,,,(0.521),(0.510),(0.492),(0.339)
+Con variables de ETFs (22 predictores),Larga-corta (10 % superior - 10 % inferior),OLS,-0.117,0.012,0.079,-0.528*
+,,,(0.495),(0.443),(0.440),(0.272)
+Target sin la media del mes,Long-only (10 % superior),Gradient boosting,-0.417,-0.308,-0.291,-0.709***
+,,,(0.251),(0.247),(0.242),(0.216)
+Target sin la media del mes,Long-only (10 % superior),Random forest,-0.263,-0.169,-0.166,-0.476**
+,,,(0.281),(0.202),(0.201),(0.204)
+Target sin la media del mes,Long-only (10 % superior),Elastic net,-0.267,-0.069,-0.036,-0.459***
+,,,(0.292),(0.227),(0.216),(0.154)
+Target sin la media del mes,Long-only (10 % superior),OLS,-0.204,-0.067,-0.016,-0.406**
+,,,(0.259),(0.194),(0.184),(0.160)
+Target sin la media del mes,10 % inferior,Gradient boosting,0.071,-0.026,-0.033,-0.113
+,,,(0.297),(0.209),(0.221),(0.216)
+Target sin la media del mes,10 % inferior,Random forest,-0.368,-0.347*,-0.370*,-0.384
+,,,(0.229),(0.188),(0.190),(0.256)
+Target sin la media del mes,10 % inferior,Elastic net,-0.297,-0.318,-0.349,-0.134
+,,,(0.272),(0.296),(0.289),(0.274)
+Target sin la media del mes,10 % inferior,OLS,-0.258,-0.251,-0.291,-0.086
+,,,(0.258),(0.275),(0.270),(0.260)
+Target sin la media del mes,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.488,-0.282,-0.258,-0.596*
+,,,(0.452),(0.343),(0.345),(0.341)
+Target sin la media del mes,Larga-corta (10 % superior - 10 % inferior),Random forest,0.105,0.177,0.203,-0.093
+,,,(0.468),(0.354),(0.359),(0.401)
+Target sin la media del mes,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.029,0.250,0.313,-0.325
+,,,(0.547),(0.514),(0.494),(0.323)
+Target sin la media del mes,Larga-corta (10 % superior - 10 % inferior),OLS,0.054,0.184,0.275,-0.320
+,,,(0.493),(0.450),(0.432),(0.282)
+Target winsorizado P1-P99 (solo entrenamiento),Long-only (10 % superior),Gradient boosting,-0.445*,-0.350,-0.349,-0.820***
+,,,(0.246),(0.260),(0.257),(0.175)
+Target winsorizado P1-P99 (solo entrenamiento),Long-only (10 % superior),Random forest,-0.304,-0.194,-0.196,-0.531***
+,,,(0.259),(0.194),(0.194),(0.166)
+Target winsorizado P1-P99 (solo entrenamiento),Long-only (10 % superior),Elastic net,-0.285,-0.125,-0.091,-0.565***
+,,,(0.285),(0.253),(0.241),(0.139)
+Target winsorizado P1-P99 (solo entrenamiento),Long-only (10 % superior),OLS,-0.204,-0.074,-0.027,-0.492***
+,,,(0.272),(0.225),(0.219),(0.159)
+Target winsorizado P1-P99 (solo entrenamiento),10 % inferior,Gradient boosting,0.172,0.167,0.156,0.199
+,,,(0.224),(0.238),(0.244),(0.338)
+Target winsorizado P1-P99 (solo entrenamiento),10 % inferior,Random forest,-0.269,-0.239,-0.262,-0.263
+,,,(0.237),(0.184),(0.191),(0.236)
+Target winsorizado P1-P99 (solo entrenamiento),10 % inferior,Elastic net,-0.245,-0.277,-0.304,-0.054
+,,,(0.283),(0.305),(0.300),(0.270)
+Target winsorizado P1-P99 (solo entrenamiento),10 % inferior,OLS,-0.183,-0.183,-0.228,-0.017
+,,,(0.268),(0.285),(0.276),(0.266)
+Target winsorizado P1-P99 (solo entrenamiento),Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.617,-0.517,-0.504,-1.019**
+,,,(0.453),(0.468),(0.470),(0.441)
+Target winsorizado P1-P99 (solo entrenamiento),Larga-corta (10 % superior - 10 % inferior),Random forest,-0.035,0.044,0.066,-0.268
+,,,(0.455),(0.346),(0.356),(0.360)
+Target winsorizado P1-P99 (solo entrenamiento),Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.040,0.152,0.213,-0.511
+,,,(0.555),(0.549),(0.530),(0.311)
+Target winsorizado P1-P99 (solo entrenamiento),Larga-corta (10 % superior - 10 % inferior),OLS,-0.021,0.108,0.201,-0.475*
+,,,(0.515),(0.488),(0.470),(0.264)
+Horizonte trimestral (cartera de 3 meses),Long-only (10 % superior),Gradient boosting,-0.401,-0.405,-0.401,-0.861***
+,,,(0.247),(0.321),(0.294),(0.183)
+Horizonte trimestral (cartera de 3 meses),Long-only (10 % superior),Random forest,-0.364**,-0.488**,-0.485***,-0.779***
+,,,(0.158),(0.181),(0.173),(0.245)
+Horizonte trimestral (cartera de 3 meses),Long-only (10 % superior),Elastic net,-0.123,-0.151,-0.144,-0.489*
+,,,(0.208),(0.244),(0.217),(0.254)
+Horizonte trimestral (cartera de 3 meses),Long-only (10 % superior),OLS,-0.176,-0.214,-0.208,-0.579**
+,,,(0.179),(0.229),(0.203),(0.245)
+Horizonte trimestral (cartera de 3 meses),Long-only (10 % superior),Equally weighted,-0.120*,-0.077,-0.077,-0.277***
+,,,(0.060),(0.080),(0.080),(0.053)
+Horizonte trimestral (cartera de 3 meses),Long-only (10 % superior),Asset weighted,-0.060,-0.067,-0.066,-0.185**
+,,,(0.070),(0.060),(0.054),(0.080)
+Horizonte trimestral (cartera de 3 meses),10 % inferior,Gradient boosting,-0.004,0.067,0.067,0.087
+,,,(0.238),(0.210),(0.209),(0.249)
+Horizonte trimestral (cartera de 3 meses),10 % inferior,Random forest,-0.095,0.045,0.045,-0.073
+,,,(0.284),(0.169),(0.169),(0.251)
+Horizonte trimestral (cartera de 3 meses),10 % inferior,Elastic net,-0.311,-0.326,-0.329,0.043
+,,,(0.263),(0.336),(0.317),(0.207)
+Horizonte trimestral (cartera de 3 meses),10 % inferior,OLS,-0.139,-0.141,-0.143,0.088
+,,,(0.259),(0.289),(0.277),(0.279)
+Horizonte trimestral (cartera de 3 meses),Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.397,-0.472,-0.468,-0.947**
+,,,(0.432),(0.493),(0.469),(0.412)
+Horizonte trimestral (cartera de 3 meses),Larga-corta (10 % superior - 10 % inferior),Random forest,-0.268,-0.533,-0.530*,-0.706
+,,,(0.416),(0.317),(0.311),(0.419)
+Horizonte trimestral (cartera de 3 meses),Larga-corta (10 % superior - 10 % inferior),Elastic net,0.188,0.175,0.185,-0.532
+,,,(0.440),(0.560),(0.505),(0.410)
+Horizonte trimestral (cartera de 3 meses),Larga-corta (10 % superior - 10 % inferior),OLS,-0.037,-0.073,-0.064,-0.667
+,,,(0.425),(0.505),(0.462),(0.473)
+Alpha sin t-stat y t-stats de las betas,Long-only (10 % superior),Gradient boosting,-0.433**,-0.350,-0.343,-0.727***
+,,,(0.199),(0.212),(0.208),(0.224)
+Alpha sin t-stat y t-stats de las betas,Long-only (10 % superior),Random forest,-0.337,-0.219,-0.221,-0.500**
+,,,(0.283),(0.198),(0.196),(0.182)
+Alpha sin t-stat y t-stats de las betas,Long-only (10 % superior),Elastic net,-0.254,-0.066,-0.028,-0.405**
+,,,(0.262),(0.203),(0.192),(0.188)
+Alpha sin t-stat y t-stats de las betas,Long-only (10 % superior),OLS,-0.211,-0.073,-0.025,-0.382**
+,,,(0.242),(0.177),(0.167),(0.159)
+Alpha sin t-stat y t-stats de las betas,10 % inferior,Gradient boosting,0.132,0.059,0.059,0.146
+,,,(0.287),(0.245),(0.254),(0.330)
+Alpha sin t-stat y t-stats de las betas,10 % inferior,Random forest,-0.358,-0.345*,-0.371**,-0.352
+,,,(0.215),(0.174),(0.180),(0.216)
+Alpha sin t-stat y t-stats de las betas,10 % inferior,Elastic net,-0.122,-0.177,-0.199,-0.002
+,,,(0.295),(0.290),(0.290),(0.277)
+Alpha sin t-stat y t-stats de las betas,10 % inferior,OLS,-0.264,-0.248,-0.288,-0.063
+,,,(0.252),(0.273),(0.271),(0.240)
+Alpha sin t-stat y t-stats de las betas,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.565,-0.409,-0.403,-0.873*
+,,,(0.459),(0.423),(0.423),(0.464)
+Alpha sin t-stat y t-stats de las betas,Larga-corta (10 % superior - 10 % inferior),Random forest,0.021,0.126,0.149,-0.148
+,,,(0.460),(0.343),(0.351),(0.348)
+Alpha sin t-stat y t-stats de las betas,Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.132,0.111,0.171,-0.404
+,,,(0.538),(0.477),(0.463),(0.344)
+Alpha sin t-stat y t-stats de las betas,Larga-corta (10 % superior - 10 % inferior),OLS,0.053,0.175,0.263,-0.319
+,,,(0.475),(0.434),(0.420),(0.272)
+Alpha y betas sin t-stat,Long-only (10 % superior),Gradient boosting,-0.243,-0.157,-0.143,-0.541**
+,,,(0.195),(0.221),(0.212),(0.225)
+Alpha y betas sin t-stat,Long-only (10 % superior),Random forest,-0.348,-0.232,-0.244*,-0.432*
+,,,(0.224),(0.150),(0.144),(0.233)
+Alpha y betas sin t-stat,Long-only (10 % superior),Elastic net,-0.259,-0.114,-0.064,-0.470*
+,,,(0.255),(0.172),(0.163),(0.269)
+Alpha y betas sin t-stat,Long-only (10 % superior),OLS,-0.231,-0.088,-0.035,-0.472**
+,,,(0.259),(0.206),(0.188),(0.223)
+Alpha y betas sin t-stat,10 % inferior,Gradient boosting,-0.217,-0.254,-0.281,-0.144
+,,,(0.211),(0.222),(0.217),(0.228)
+Alpha y betas sin t-stat,10 % inferior,Random forest,-0.398*,-0.387**,-0.399**,-0.343*
+,,,(0.227),(0.164),(0.179),(0.182)
+Alpha y betas sin t-stat,10 % inferior,Elastic net,0.036,-0.023,-0.051,0.089
+,,,(0.253),(0.228),(0.226),(0.240)
+Alpha y betas sin t-stat,10 % inferior,OLS,-0.068,-0.096,-0.125,-0.081
+,,,(0.230),(0.182),(0.186),(0.203)
+Alpha y betas sin t-stat,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.025,0.098,0.138,-0.397
+,,,(0.357),(0.415),(0.393),(0.365)
+Alpha y betas sin t-stat,Larga-corta (10 % superior - 10 % inferior),Random forest,0.049,0.155,0.154,-0.089
+,,,(0.412),(0.274),(0.281),(0.367)
+Alpha y betas sin t-stat,Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.296,-0.091,-0.013,-0.559
+,,,(0.481),(0.371),(0.352),(0.334)
+Alpha y betas sin t-stat,Larga-corta (10 % superior - 10 % inferior),OLS,-0.163,0.009,0.091,-0.391*
+,,,(0.458),(0.351),(0.330),(0.222)
+Random forest con 1.000 árboles,Long-only (10 % superior),Random forest,-0.294,-0.184,-0.180,-0.585***
+,,,(0.299),(0.228),(0.227),(0.182)
+Random forest con 1.000 árboles,10 % inferior,Random forest,-0.381,-0.349*,-0.367*,-0.377
+,,,(0.247),(0.201),(0.206),(0.244)
+Random forest con 1.000 árboles,Larga-corta (10 % superior - 10 % inferior),Random forest,0.087,0.165,0.186,-0.209
+,,,(0.483),(0.387),(0.393),(0.390)
+Gradient boosting con profundidad 2,Long-only (10 % superior),Gradient boosting,-0.345,-0.237,-0.214,-0.746***
+,,,(0.304),(0.299),(0.292),(0.164)
+Gradient boosting con profundidad 2,10 % inferior,Gradient boosting,-0.068,-0.075,-0.086,-0.022
+,,,(0.157),(0.145),(0.146),(0.202)
+Gradient boosting con profundidad 2,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.277,-0.162,-0.128,-0.724**
+,,,(0.405),(0.408),(0.402),(0.306)
+Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Long-only (10 % superior),Gradient boosting,-0.322*,-0.236,-0.228,-0.615***
+,,,(0.172),(0.182),(0.177),(0.164)
+Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,10 % inferior,Gradient boosting,0.024,-0.006,-0.006,-0.039
+,,,(0.200),(0.131),(0.142),(0.178)
+Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.346,-0.230,-0.222,-0.576**
+,,,(0.325),(0.263),(0.264),(0.231)
+Con variables de ETFs sin winsorizar,Long-only (10 % superior),Gradient boosting,-0.383,-0.259,-0.254,-0.777***
+,,,(0.278),(0.271),(0.271),(0.147)
+Con variables de ETFs sin winsorizar,Long-only (10 % superior),Random forest,-0.263,-0.172,-0.169,-0.552***
+,,,(0.253),(0.213),(0.213),(0.178)
+Con variables de ETFs sin winsorizar,Long-only (10 % superior),Elastic net,-0.225,-0.041,-0.012,-0.459***
+,,,(0.278),(0.238),(0.228),(0.157)
+Con variables de ETFs sin winsorizar,Long-only (10 % superior),OLS,-0.164,-0.048,-0.006,-0.399**
+,,,(0.244),(0.199),(0.190),(0.166)
+Con variables de ETFs sin winsorizar,10 % inferior,Gradient boosting,0.112,0.107,0.099,0.041
+,,,(0.218),(0.165),(0.172),(0.226)
+Con variables de ETFs sin winsorizar,10 % inferior,Random forest,-0.323*,-0.292*,-0.291*,-0.296
+,,,(0.178),(0.157),(0.165),(0.240)
+Con variables de ETFs sin winsorizar,10 % inferior,Elastic net,-0.305,-0.348,-0.370,-0.173
+,,,(0.264),(0.284),(0.278),(0.276)
+Con variables de ETFs sin winsorizar,10 % inferior,OLS,-0.232,-0.211,-0.248,-0.039
+,,,(0.265),(0.281),(0.280),(0.262)
+Con variables de ETFs sin winsorizar,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.495,-0.366,-0.353,-0.817**
+,,,(0.459),(0.395),(0.397),(0.308)
+Con variables de ETFs sin winsorizar,Larga-corta (10 % superior - 10 % inferior),Random forest,0.060,0.119,0.122,-0.255
+,,,(0.388),(0.337),(0.346),(0.365)
+Con variables de ETFs sin winsorizar,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.080,0.307,0.358,-0.287
+,,,(0.525),(0.510),(0.494),(0.325)
+Con variables de ETFs sin winsorizar,Larga-corta (10 % superior - 10 % inferior),OLS,0.068,0.163,0.242,-0.359
+,,,(0.484),(0.456),(0.444),(0.263)
+Universo sin Sector Equity,Long-only (10 % superior),Gradient boosting,-0.285**,-0.293,-0.286,-0.533**
+,,,(0.131),(0.186),(0.186),(0.207)
+Universo sin Sector Equity,Long-only (10 % superior),Random forest,-0.395**,-0.335*,-0.348*,-0.619***
+,,,(0.170),(0.180),(0.182),(0.190)
+Universo sin Sector Equity,Long-only (10 % superior),Elastic net,-0.274**,-0.260,-0.232,-0.491***
+,,,(0.122),(0.165),(0.162),(0.166)
+Universo sin Sector Equity,Long-only (10 % superior),OLS,-0.242***,-0.249**,-0.212*,-0.405***
+,,,(0.075),(0.116),(0.109),(0.135)
+Universo sin Sector Equity,Long-only (10 % superior),Equally weighted,-0.173**,-0.113,-0.132,-0.301***
+,,,(0.066),(0.076),(0.079),(0.042)
+Universo sin Sector Equity,Long-only (10 % superior),Asset weighted,-0.090,-0.090*,-0.082,-0.183***
+,,,(0.069),(0.048),(0.049),(0.064)
+Universo sin Sector Equity,10 % inferior,Gradient boosting,0.303*,0.341***,0.319**,0.208
+,,,(0.172),(0.117),(0.127),(0.249)
+Universo sin Sector Equity,10 % inferior,Random forest,-0.081,-0.001,-0.032,-0.160
+,,,(0.177),(0.179),(0.185),(0.295)
+Universo sin Sector Equity,10 % inferior,Elastic net,-0.206,-0.119,-0.171,0.055
+,,,(0.199),(0.259),(0.243),(0.198)
+Universo sin Sector Equity,10 % inferior,OLS,0.009,0.044,0.001,0.202
+,,,(0.257),(0.264),(0.260),(0.223)
+Universo sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.588**,-0.634**,-0.605**,-0.742**
+,,,(0.248),(0.249),(0.257),(0.343)
+Universo sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),Random forest,-0.314,-0.335,-0.317,-0.459
+,,,(0.331),(0.325),(0.335),(0.423)
+Universo sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),Elastic net,-0.068,-0.140,-0.061,-0.546*
+,,,(0.304),(0.410),(0.391),(0.282)
+Universo sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),OLS,-0.251,-0.293,-0.212,-0.607**
+,,,(0.309),(0.363),(0.348),(0.221)

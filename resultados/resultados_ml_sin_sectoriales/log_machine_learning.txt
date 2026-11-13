@@ -1,0 +1,145 @@
+[   0.0 min] Escenario base: 17 predictores, CV temporal, target sin transformar; 44 meses fuera de muestra (2023-01 a 2026-08)
+[   0.0 min]   2023-01 calibración ols: {} (0 s)
+[   0.0 min]   2023-01 calibración enet: {'alpha': 1.0, 'lambda': 0.0002776543071456498} (0 s)
+[   0.8 min]   2023-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.8, 'subsample': 1.0, 'nrounds': 50} (43 s)
+[   2.3 min]   2023-01 calibración rf: {'mtry': 2} (92 s)
+[   2.4 min]   2023-01: entrenamiento con 2,433 obs. (2021-01-2022-12), predicción para 158 ETFs
+[   2.4 min]   2023-02: entrenamiento con 2,591 obs. (2021-01-2023-01), predicción para 166 ETFs
+[   2.5 min]   2023-03: entrenamiento con 2,756 obs. (2021-01-2023-02), predicción para 165 ETFs
+[   2.6 min]   2023-04: entrenamiento con 2,921 obs. (2021-01-2023-03), predicción para 166 ETFs
+[   2.7 min]   2023-05: entrenamiento con 3,086 obs. (2021-01-2023-04), predicción para 172 ETFs
+[   2.8 min]   2023-06: entrenamiento con 3,258 obs. (2021-01-2023-05), predicción para 178 ETFs
+[   2.9 min]   2023-07: entrenamiento con 3,435 obs. (2021-01-2023-06), predicción para 176 ETFs
+[   3.0 min]   2023-08: entrenamiento con 3,609 obs. (2021-01-2023-07), predicción para 179 ETFs
+[   3.1 min]   2023-09: entrenamiento con 3,787 obs. (2021-01-2023-08), predicción para 181 ETFs
+[   3.2 min]   2023-10: entrenamiento con 3,965 obs. (2021-01-2023-09), predicción para 183 ETFs
+[   3.3 min]   2023-11: entrenamiento con 4,148 obs. (2021-01-2023-10), predicción para 190 ETFs
+[   3.5 min]   2023-12: entrenamiento con 4,338 obs. (2021-01-2023-11), predicción para 193 ETFs
+[   3.5 min]   2024-01 calibración ols: {} (0 s)
+[   3.5 min]   2024-01 calibración enet: {'alpha': 1.0, 'lambda': 0.0002197138695817236} (0 s)
+[   4.6 min]   2024-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.6, 'subsample': 1.0, 'nrounds': 50} (65 s)
+[   8.3 min]   2024-01 calibración rf: {'mtry': 2} (228 s)
+[   8.5 min]   2024-01: entrenamiento con 4,531 obs. (2021-01-2023-12), predicción para 194 ETFs
+[   8.6 min]   2024-02: entrenamiento con 4,722 obs. (2021-01-2024-01), predicción para 195 ETFs
+[   8.8 min]   2024-03: entrenamiento con 4,917 obs. (2021-01-2024-02), predicción para 200 ETFs
+[   8.9 min]   2024-04: entrenamiento con 5,117 obs. (2021-01-2024-03), predicción para 201 ETFs
+[   9.1 min]   2024-05: entrenamiento con 5,318 obs. (2021-01-2024-04), predicción para 207 ETFs
+[   9.2 min]   2024-06: entrenamiento con 5,524 obs. (2021-01-2024-05), predicción para 215 ETFs
+[   9.4 min]   2024-07: entrenamiento con 5,739 obs. (2021-01-2024-06), predicción para 218 ETFs
+[   9.6 min]   2024-08: entrenamiento con 5,957 obs. (2021-01-2024-07), predicción para 224 ETFs
+[   9.8 min]   2024-09: entrenamiento con 6,180 obs. (2021-01-2024-08), predicción para 229 ETFs
+[   9.9 min]   2024-10: entrenamiento con 6,409 obs. (2021-01-2024-09), predicción para 239 ETFs
+[  10.2 min]   2024-11: entrenamiento con 6,648 obs. (2021-01-2024-10), predicción para 255 ETFs
+[  10.3 min]   2024-12: entrenamiento con 6,901 obs. (2021-01-2024-11), predicción para 257 ETFs
+[  10.3 min]   2025-01 calibración ols: {} (0 s)
+[  10.3 min]   2025-01 calibración enet: {'alpha': 1.0, 'lambda': 9.942602969840323e-05} (0 s)
+[  12.5 min]   2025-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.6, 'subsample': 0.75, 'nrounds': 50} (129 s)
+[  20.1 min]   2025-01 calibración rf: {'mtry': 2} (455 s)
+[  20.3 min]   2025-01: entrenamiento con 7,158 obs. (2021-01-2024-12), predicción para 260 ETFs
+[  20.5 min]   2025-02: entrenamiento con 7,418 obs. (2021-01-2025-01), predicción para 261 ETFs
+[  20.7 min]   2025-03: entrenamiento con 7,679 obs. (2021-01-2025-02), predicción para 264 ETFs
+[  20.9 min]   2025-04: entrenamiento con 7,943 obs. (2021-01-2025-03), predicción para 267 ETFs
+[  21.2 min]   2025-05: entrenamiento con 8,210 obs. (2021-01-2025-04), predicción para 270 ETFs
+[  21.4 min]   2025-06: entrenamiento con 8,477 obs. (2021-01-2025-05), predicción para 274 ETFs
+[  21.8 min]   2025-07: entrenamiento con 8,750 obs. (2021-01-2025-06), predicción para 280 ETFs
+[  22.1 min]   2025-08: entrenamiento con 9,030 obs. (2021-01-2025-07), predicción para 286 ETFs
+[  22.4 min]   2025-09: entrenamiento con 9,314 obs. (2021-01-2025-08), predicción para 287 ETFs
+[  22.6 min]   2025-10: entrenamiento con 9,599 obs. (2021-01-2025-09), predicción para 292 ETFs
+[  22.9 min]   2025-11: entrenamiento con 9,888 obs. (2021-01-2025-10), predicción para 296 ETFs
+[  23.2 min]   2025-12: entrenamiento con 10,184 obs. (2021-01-2025-11), predicción para 313 ETFs
+[  23.2 min]   2026-01 calibración ols: {} (0 s)
+[  23.2 min]   2026-01 calibración enet: {'alpha': 1.0, 'lambda': 0.0001598997639636918} (0 s)
+[  25.8 min]   2026-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.8, 'subsample': 0.5, 'nrounds': 50} (151 s)
+[  38.8 min]   2026-01 calibración rf: {'mtry': 2} (785 s)
+[  39.1 min]   2026-01: entrenamiento con 10,496 obs. (2021-01-2025-12), predicción para 321 ETFs
+[  39.5 min]   2026-02: entrenamiento con 10,817 obs. (2021-01-2026-01), predicción para 328 ETFs
+[  39.9 min]   2026-03: entrenamiento con 11,145 obs. (2021-01-2026-02), predicción para 331 ETFs
+[  40.2 min]   2026-04: entrenamiento con 11,473 obs. (2021-01-2026-03), predicción para 335 ETFs
+[  40.5 min]   2026-05: entrenamiento con 11,808 obs. (2021-01-2026-04), predicción para 342 ETFs
+[  40.9 min]   2026-06: entrenamiento con 12,148 obs. (2021-01-2026-05), predicción para 354 ETFs
+[  41.2 min]   2026-07: entrenamiento con 12,500 obs. (2021-01-2026-06), predicción para 364 ETFs
+[  41.6 min]   2026-08: entrenamiento con 12,863 obs. (2021-01-2026-07), predicción para 369 ETFs
+[  41.6 min] Escenario base terminado
+[   0.0 min] Factores: factores diarios de Ken French compuestos a mes; LIQ disponible hasta 2025-12
+[   0.2 min] Carteras: 43 meses de tenencia (2023-02 a 2026-08)
+[   0.6 min]   (sin predicciones del escenario cv_5fold)
+[   0.6 min]   (sin predicciones del escenario con_etf)
+[   0.6 min]   (sin predicciones del escenario target_sin_media)
+[   0.6 min]   (sin predicciones del escenario target_winsor)
+[   0.6 min]   (sin predicciones del escenario trimestral)
+[   0.6 min] Evaluación terminada
+[   0.0 min] Escenario base: 17 predictores, CV temporal, target sin transformar; modelos ols, enet, gb, rf; 44 meses fuera de muestra (2023-01 a 2026-08)
+[   0.0 min]   2023-01 calibración ols: {} (0 s)
+[   0.0 min]   2023-01 calibración enet: {'alpha': 1.0, 'lambda': 0.0002776543071456498} (0 s)
+[   0.7 min]   2023-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.8, 'subsample': 1.0, 'nrounds': 50} (42 s)
+[   2.0 min]   2023-01 calibración rf: {'mtry': 2} (75 s)
+[   2.0 min]   2023-01: entrenamiento con 2,433 obs. (2021-01-2022-12), predicción para 158 ETFs
+[   2.1 min]   2023-02: entrenamiento con 2,591 obs. (2021-01-2023-01), predicción para 166 ETFs
+[   2.2 min]   2023-03: entrenamiento con 2,756 obs. (2021-01-2023-02), predicción para 165 ETFs
+[   2.3 min]   2023-04: entrenamiento con 2,921 obs. (2021-01-2023-03), predicción para 166 ETFs
+[   2.3 min]   2023-05: entrenamiento con 3,086 obs. (2021-01-2023-04), predicción para 172 ETFs
+[   2.4 min]   2023-06: entrenamiento con 3,258 obs. (2021-01-2023-05), predicción para 178 ETFs
+[   2.5 min]   2023-07: entrenamiento con 3,435 obs. (2021-01-2023-06), predicción para 176 ETFs
+[   2.6 min]   2023-08: entrenamiento con 3,609 obs. (2021-01-2023-07), predicción para 179 ETFs
+[   2.7 min]   2023-09: entrenamiento con 3,787 obs. (2021-01-2023-08), predicción para 181 ETFs
+[   2.8 min]   2023-10: entrenamiento con 3,965 obs. (2021-01-2023-09), predicción para 183 ETFs
+[   2.9 min]   2023-11: entrenamiento con 4,148 obs. (2021-01-2023-10), predicción para 190 ETFs
+[   3.0 min]   2023-12: entrenamiento con 4,338 obs. (2021-01-2023-11), predicción para 193 ETFs
+[   3.0 min]   2024-01 calibración ols: {} (0 s)
+[   3.0 min]   2024-01 calibración enet: {'alpha': 1.0, 'lambda': 0.0002197138695817236} (0 s)
+[   4.1 min]   2024-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.6, 'subsample': 1.0, 'nrounds': 50} (66 s)
+[   7.8 min]   2024-01 calibración rf: {'mtry': 2} (223 s)
+[   8.0 min]   2024-01: entrenamiento con 4,531 obs. (2021-01-2023-12), predicción para 194 ETFs
+[   8.1 min]   2024-02: entrenamiento con 4,722 obs. (2021-01-2024-01), predicción para 195 ETFs
+[   8.2 min]   2024-03: entrenamiento con 4,917 obs. (2021-01-2024-02), predicción para 200 ETFs
+[   8.3 min]   2024-04: entrenamiento con 5,117 obs. (2021-01-2024-03), predicción para 201 ETFs
+[   8.5 min]   2024-05: entrenamiento con 5,318 obs. (2021-01-2024-04), predicción para 207 ETFs
+[   8.7 min]   2024-06: entrenamiento con 5,524 obs. (2021-01-2024-05), predicción para 215 ETFs
+[   9.0 min]   2024-07: entrenamiento con 5,739 obs. (2021-01-2024-06), predicción para 218 ETFs
+[   9.2 min]   2024-08: entrenamiento con 5,957 obs. (2021-01-2024-07), predicción para 224 ETFs
+[   9.5 min]   2024-09: entrenamiento con 6,180 obs. (2021-01-2024-08), predicción para 229 ETFs
+[   9.7 min]   2024-10: entrenamiento con 6,409 obs. (2021-01-2024-09), predicción para 239 ETFs
+[   9.9 min]   2024-11: entrenamiento con 6,648 obs. (2021-01-2024-10), predicción para 255 ETFs
+[  10.2 min]   2024-12: entrenamiento con 6,901 obs. (2021-01-2024-11), predicción para 257 ETFs
+[  10.2 min]   2025-01 calibración ols: {} (0 s)
+[  10.2 min]   2025-01 calibración enet: {'alpha': 1.0, 'lambda': 9.942602969840323e-05} (1 s)
+[  12.5 min]   2025-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.6, 'subsample': 0.75, 'nrounds': 50} (137 s)
+[  19.5 min]   2025-01 calibración rf: {'mtry': 2} (423 s)
+[  19.7 min]   2025-01: entrenamiento con 7,158 obs. (2021-01-2024-12), predicción para 260 ETFs
+[  19.9 min]   2025-02: entrenamiento con 7,418 obs. (2021-01-2025-01), predicción para 261 ETFs
+[  20.1 min]   2025-03: entrenamiento con 7,679 obs. (2021-01-2025-02), predicción para 264 ETFs
+[  20.3 min]   2025-04: entrenamiento con 7,943 obs. (2021-01-2025-03), predicción para 267 ETFs
+[  20.5 min]   2025-05: entrenamiento con 8,210 obs. (2021-01-2025-04), predicción para 270 ETFs
+[  20.7 min]   2025-06: entrenamiento con 8,477 obs. (2021-01-2025-05), predicción para 274 ETFs
+[  21.0 min]   2025-07: entrenamiento con 8,750 obs. (2021-01-2025-06), predicción para 280 ETFs
+[  21.2 min]   2025-08: entrenamiento con 9,030 obs. (2021-01-2025-07), predicción para 286 ETFs
+[  21.5 min]   2025-09: entrenamiento con 9,314 obs. (2021-01-2025-08), predicción para 287 ETFs
+[  21.8 min]   2025-10: entrenamiento con 9,599 obs. (2021-01-2025-09), predicción para 292 ETFs
+[  22.0 min]   2025-11: entrenamiento con 9,888 obs. (2021-01-2025-10), predicción para 296 ETFs
+[  22.3 min]   2025-12: entrenamiento con 10,184 obs. (2021-01-2025-11), predicción para 313 ETFs
+[  22.3 min]   2026-01 calibración ols: {} (0 s)
+[  22.3 min]   2026-01 calibración enet: {'alpha': 1.0, 'lambda': 0.0001598997639636918} (0 s)
+[  24.8 min]   2026-01 calibración gb: {'max_depth': 1, 'eta': 0.3, 'colsample': 0.8, 'subsample': 0.5, 'nrounds': 50} (148 s)
+[  37.4 min]   2026-01 calibración rf: {'mtry': 2} (756 s)
+[  37.7 min]   2026-01: entrenamiento con 10,496 obs. (2021-01-2025-12), predicción para 321 ETFs
+[  38.0 min]   2026-02: entrenamiento con 10,817 obs. (2021-01-2026-01), predicción para 328 ETFs
+[  38.3 min]   2026-03: entrenamiento con 11,145 obs. (2021-01-2026-02), predicción para 331 ETFs
+[  38.6 min]   2026-04: entrenamiento con 11,473 obs. (2021-01-2026-03), predicción para 335 ETFs
+[  38.9 min]   2026-05: entrenamiento con 11,808 obs. (2021-01-2026-04), predicción para 342 ETFs
+[  39.2 min]   2026-06: entrenamiento con 12,148 obs. (2021-01-2026-05), predicción para 354 ETFs
+[  39.6 min]   2026-07: entrenamiento con 12,500 obs. (2021-01-2026-06), predicción para 364 ETFs
+[  40.0 min]   2026-08: entrenamiento con 12,863 obs. (2021-01-2026-07), predicción para 369 ETFs
+[  40.0 min] Escenario base terminado
+[   0.0 min] Factores: factores diarios de Ken French compuestos a mes; LIQ disponible hasta 2025-12
+[   0.3 min] Carteras: 43 meses de tenencia (2023-02 a 2026-08)
+[   0.8 min]   (sin predicciones del escenario cv_5fold)
+[   0.8 min]   (sin predicciones del escenario con_etf)
+[   0.8 min]   (sin predicciones del escenario target_sin_media)
+[   0.8 min]   (sin predicciones del escenario target_winsor)
+[   0.8 min]   (sin predicciones del escenario trimestral)
+[   0.8 min]   (sin predicciones del escenario alpha_tstats_betas)
+[   0.8 min]   (sin predicciones del escenario alpha_betas)
+[   0.8 min]   (sin predicciones del escenario rf_1000)
+[   0.8 min]   (sin predicciones del escenario gb_prof2)
+[   0.8 min]   (sin predicciones del escenario gb_interacciones)
+[   0.8 min] Evaluación terminada

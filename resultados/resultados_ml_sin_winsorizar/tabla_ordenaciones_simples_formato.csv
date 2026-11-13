@@ -1,0 +1,25 @@
+tipo,cartera,FF3+MOM,FF5,FF5+MOM,FF5+MOM+LIQ
+Long-only (10 % mejor),Mayor realized alpha lagged,0.186,0.396**,0.407**,0.199
+,,(0.251),(0.190),(0.189),(0.247)
+Long-only (10 % mejor),Mayor alpha (intercept t-stat),-0.107,-0.065,-0.096,-0.305*
+,,(0.142),(0.133),(0.134),(0.165)
+Long-only (10 % mejor),Mayor value added,0.044,0.120,0.142,-0.131
+,,(0.173),(0.158),(0.153),(0.179)
+Long-only (10 % mejor),Menor expense ratio,-0.079,-0.031,-0.031,-0.196***
+,,(0.083),(0.092),(0.094),(0.047)
+10 % peor,Mayor realized alpha lagged,-0.462,-0.537**,-0.557**,-0.716***
+,,(0.283),(0.203),(0.208),(0.178)
+10 % peor,Mayor alpha (intercept t-stat),-0.086,-0.081,-0.086,-0.180
+,,(0.086),(0.078),(0.076),(0.140)
+10 % peor,Mayor value added,-0.132,-0.177,-0.183,-0.191
+,,(0.165),(0.162),(0.162),(0.222)
+10 % peor,Menor expense ratio,-0.292***,-0.207*,-0.233*,-0.533***
+,,(0.084),(0.121),(0.124),(0.070)
+Larga-corta (10 % mejor - 10 % peor),Mayor realized alpha lagged,0.648,0.933***,0.964***,0.915**
+,,(0.486),(0.319),(0.324),(0.375)
+Larga-corta (10 % mejor - 10 % peor),Mayor alpha (intercept t-stat),-0.021,0.017,-0.011,-0.126
+,,(0.197),(0.170),(0.163),(0.246)
+Larga-corta (10 % mejor - 10 % peor),Mayor value added,0.175,0.297,0.325,0.060
+,,(0.311),(0.302),(0.297),(0.316)
+Larga-corta (10 % mejor - 10 % peor),Menor expense ratio,0.212***,0.176***,0.202***,0.337***
+,,(0.041),(0.053),(0.049),(0.049)

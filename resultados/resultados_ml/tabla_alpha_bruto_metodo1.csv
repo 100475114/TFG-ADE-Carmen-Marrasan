@@ -1,0 +1,59 @@
+prueba,tipo,cartera,alpha mensual medio (%),e.e.,p,periodos
+Principal: alpha neto,Long-only (10 % superior),Gradient boosting,-0.021770022466609844,0.15437759274376497,0.8885299065212521,43
+Principal: alpha neto,Long-only (10 % superior),Random forest,0.04477803956323034,0.1823718254374169,0.8072407301707196,43
+Principal: alpha neto,Long-only (10 % superior),Elastic net,-0.08419267169771114,0.1605351018114527,0.6027226106985059,43
+Principal: alpha neto,Long-only (10 % superior),OLS,-0.011069447637442114,0.1241528297759709,0.929378685449983,43
+Principal: alpha neto,Long-only (10 % superior),Equally weighted,-0.12889190955368823,0.03828521469692381,0.0016369250643944759,43
+Principal: alpha neto,10 % inferior,Gradient boosting,0.021273672482750347,0.21336633297548302,0.9210529955664951,43
+Principal: alpha neto,10 % inferior,Random forest,-0.2297365994728556,0.16726003370997777,0.17687552516178964,43
+Principal: alpha neto,10 % inferior,Elastic net,-0.13947635218489363,0.25346808430956813,0.5850478248153546,43
+Principal: alpha neto,10 % inferior,OLS,-0.14665765910936132,0.20630537444447022,0.48109002811872004,43
+Principal: alpha neto,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.04304369494936026,0.35207731269297304,0.9032790976692481,43
+Principal: alpha neto,Larga-corta (10 % superior - 10 % inferior),Random forest,0.274514639036086,0.3145323418708556,0.3877505916845162,43
+Principal: alpha neto,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.055283680487182525,0.4035744802180737,0.8916971592026509,43
+Principal: alpha neto,Larga-corta (10 % superior - 10 % inferior),OLS,0.1355882114719192,0.3154238078199549,0.6694946768009471,43
+Ordenación simple por comisión: alpha neto,Long-only (10 % mejor),Menor expense ratio,-0.06172267011187924,0.06732340210919117,0.36447760890417713,43
+Ordenación simple por comisión: alpha neto,10 % peor,Menor expense ratio,-0.14193817007930362,0.10864199835696349,0.19850006650038143,43
+Ordenación simple por comisión: alpha neto,Larga-corta (10 % mejor - 10 % peor),Menor expense ratio,0.08021549996742436,0.06686962055502393,0.23702582726050292,43
+Principal: alpha bruto,Long-only (10 % superior),Gradient boosting,0.035265575728972244,0.15393395960196135,0.8199066467788182,43
+Principal: alpha bruto,Long-only (10 % superior),Random forest,0.1016854609819954,0.18218416238297894,0.5797076890341291,43
+Principal: alpha bruto,Long-only (10 % superior),Elastic net,-0.029280358919762533,0.1594358075881725,0.8551719414309198,43
+Principal: alpha bruto,Long-only (10 % superior),OLS,0.04563591255158394,0.12280274918480326,0.7120443440602242,43
+Principal: alpha bruto,Long-only (10 % superior),Equally weighted,-0.07998223950142747,0.03829904484907924,0.042866165496319844,43
+Principal: alpha bruto,10 % inferior,Gradient boosting,0.07400021757346356,0.21243764788280783,0.729326007420775,43
+Principal: alpha bruto,10 % inferior,Random forest,-0.17246026375154905,0.16701898554304448,0.3077105225241473,43
+Principal: alpha bruto,10 % inferior,Elastic net,-0.09395683274951563,0.2504206094056056,0.7094027836099821,43
+Principal: alpha bruto,10 % inferior,OLS,-0.10325783067837335,0.20374484174099136,0.614945874620423,43
+Principal: alpha bruto,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.03873464184449124,0.3506210503726793,0.9125593900262671,43
+Principal: alpha bruto,Larga-corta (10 % superior - 10 % inferior),Random forest,0.2741457247335444,0.31380619785529507,0.3872959250935367,43
+Principal: alpha bruto,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.06467647382975296,0.39958780333244814,0.8721938550371686,43
+Principal: alpha bruto,Larga-corta (10 % superior - 10 % inferior),OLS,0.14889374322995727,0.3113593627704652,0.6349838263904024,43
+Ordenación simple por comisión: alpha bruto,Long-only (10 % mejor),Menor expense ratio,-0.04938093638971176,0.06703211669448075,0.4654147662317265,43
+Ordenación simple por comisión: alpha bruto,10 % peor,Menor expense ratio,-0.05488288832700019,0.10802972234740921,0.6140867057540758,43
+Ordenación simple por comisión: alpha bruto,Larga-corta (10 % mejor - 10 % peor),Menor expense ratio,0.005501951937288421,0.06678889957719387,0.9347372926700188,43
+Alpha bruto: alpha neto,Long-only (10 % superior),Gradient boosting,-0.03132189504745399,0.12690518329821235,0.8062551043558244,43
+Alpha bruto: alpha neto,Long-only (10 % superior),Random forest,-0.004962666426358149,0.1528399500838192,0.9742513007622037,43
+Alpha bruto: alpha neto,Long-only (10 % superior),Elastic net,-0.024308005932174727,0.15426232513528387,0.8755462279381281,43
+Alpha bruto: alpha neto,Long-only (10 % superior),OLS,0.01646567643563105,0.13283636652201505,0.9019425691880173,43
+Alpha bruto: alpha neto,Long-only (10 % superior),Equally weighted,-0.12889190955368804,0.038285214696923774,0.0016369250643944824,43
+Alpha bruto: alpha neto,10 % inferior,Gradient boosting,-0.02976074084839055,0.2029392237297886,0.8841111001934159,43
+Alpha bruto: alpha neto,10 % inferior,Random forest,-0.18057086968009534,0.177203230243992,0.3140350159496905,43
+Alpha bruto: alpha neto,10 % inferior,Elastic net,-0.1855273405724749,0.2397222458415728,0.44330912383369936,43
+Alpha bruto: alpha neto,10 % inferior,OLS,-0.1536106336238734,0.20702208602816005,0.46221609988129664,43
+Alpha bruto: alpha neto,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.001561154199063399,0.31926415960959853,0.9961216314064327,43
+Alpha bruto: alpha neto,Larga-corta (10 % superior - 10 % inferior),Random forest,0.17560820325373716,0.286869771827279,0.5437365505097733,43
+Alpha bruto: alpha neto,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.16121933464030028,0.3827761369805015,0.6757681326174927,43
+Alpha bruto: alpha neto,Larga-corta (10 % superior - 10 % inferior),OLS,0.1700763100595045,0.3250665334620311,0.6035814985133949,43
+Alpha bruto: alpha bruto,Long-only (10 % superior),Gradient boosting,0.02846184055786678,0.12618905255593232,0.8226459943144483,43
+Alpha bruto: alpha bruto,Long-only (10 % superior),Random forest,0.053549961365794235,0.15251264545430807,0.7272549495227756,43
+Alpha bruto: alpha bruto,Long-only (10 % superior),Elastic net,0.038145130182068575,0.15182065327780583,0.8028451022555397,43
+Alpha bruto: alpha bruto,Long-only (10 % superior),OLS,0.0788904198742578,0.1313451496261956,0.5513111613642183,43
+Alpha bruto: alpha bruto,Long-only (10 % superior),Equally weighted,-0.07998223950142733,0.038299044849079165,0.042866165496319816,43
+Alpha bruto: alpha bruto,10 % inferior,Gradient boosting,0.021868844535174053,0.2019464273358136,0.9142810926455063,43
+Alpha bruto: alpha bruto,10 % inferior,Random forest,-0.12407034792490149,0.17699126941405674,0.48717073532663624,43
+Alpha bruto: alpha bruto,10 % inferior,Elastic net,-0.14314538133589855,0.23611762106298612,0.5476142509926872,43
+Alpha bruto: alpha bruto,10 % inferior,OLS,-0.11322654849358083,0.20441322480888782,0.5825776484670429,43
+Alpha bruto: alpha bruto,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,0.006592996022692688,0.31749147560527813,0.9835307429226426,43
+Alpha bruto: alpha bruto,Larga-corta (10 % superior - 10 % inferior),Random forest,0.1776203092906957,0.28591657625081407,0.5378047687343419,43
+Alpha bruto: alpha bruto,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.18129051151796707,0.3766609113584395,0.632794717699553,43
+Alpha bruto: alpha bruto,Larga-corta (10 % superior - 10 % inferior),OLS,0.19211696836783868,0.3208192038721444,0.5525009504435506,43

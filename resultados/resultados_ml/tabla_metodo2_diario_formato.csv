@@ -1,0 +1,109 @@
+prueba,tipo,cartera,FF3+MOM,FF5,FF5+MOM,FF5+MOM Dimson
+Principal,Long-only (10 % superior),Gradient boosting,-0.198,-0.228,-0.245,-0.237
+,,,(0.257),(0.227),(0.228),(0.226)
+Principal,Long-only (10 % superior),Random forest,-0.179,-0.238,-0.256,-0.282
+,,,(0.300),(0.280),(0.280),(0.277)
+Principal,Long-only (10 % superior),Elastic net,-0.184,-0.189,-0.201,-0.168
+,,,(0.251),(0.229),(0.235),(0.230)
+Principal,Long-only (10 % superior),OLS,-0.159,-0.157,-0.165,-0.143
+,,,(0.225),(0.201),(0.207),(0.201)
+Principal,Long-only (10 % superior),Equally weighted,-0.102,-0.093,-0.097,-0.119
+,,,(0.083),(0.079),(0.078),(0.077)
+Principal,Long-only (10 % superior),Asset weighted,-0.121,-0.138*,-0.137*,-0.143*
+,,,(0.083),(0.080),(0.081),(0.080)
+Principal,10 % inferior,Gradient boosting,0.268,0.230,0.234,0.166
+,,,(0.226),(0.227),(0.228),(0.230)
+Principal,10 % inferior,Random forest,-0.115,-0.131,-0.123,-0.198
+,,,(0.257),(0.240),(0.241),(0.242)
+Principal,10 % inferior,Elastic net,-0.271,-0.286,-0.287,-0.343
+,,,(0.228),(0.222),(0.223),(0.226)
+Principal,10 % inferior,OLS,-0.235,-0.256,-0.266,-0.308
+,,,(0.211),(0.201),(0.199),(0.202)
+Principal,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.465,-0.457,-0.479,-0.403
+,,,(0.372),(0.367),(0.368),(0.371)
+Principal,Larga-corta (10 % superior - 10 % inferior),Random forest,-0.064,-0.107,-0.132,-0.084
+,,,(0.416),(0.423),(0.424),(0.420)
+Principal,Larga-corta (10 % superior - 10 % inferior),Elastic net,0.086,0.097,0.086,0.175
+,,,(0.388),(0.384),(0.391),(0.391)
+Principal,Larga-corta (10 % superior - 10 % inferior),OLS,0.076,0.099,0.101,0.164
+,,,(0.330),(0.329),(0.330),(0.330)
+Ordenaciones simples (sin machine learning),Long-only (10 % mejor),Mayor realized alpha lagged,0.346,0.320,0.296,0.282
+,,,(0.315),(0.283),(0.286),(0.273)
+Ordenaciones simples (sin machine learning),Long-only (10 % mejor),Mayor alpha (intercept t-stat),0.129,0.109,0.071,0.039
+,,,(0.241),(0.229),(0.227),(0.218)
+Ordenaciones simples (sin machine learning),Long-only (10 % mejor),Mayor value added,0.159,0.146,0.138,0.143
+,,,(0.215),(0.201),(0.202),(0.199)
+Ordenaciones simples (sin machine learning),Long-only (10 % mejor),Menor expense ratio,-0.034,-0.012,-0.009,-0.012
+,,,(0.080),(0.071),(0.071),(0.071)
+Ordenaciones simples (sin machine learning),10 % peor,Mayor realized alpha lagged,-0.534*,-0.537**,-0.534**,-0.598**
+,,,(0.274),(0.267),(0.269),(0.266)
+Ordenaciones simples (sin machine learning),10 % peor,Mayor alpha (intercept t-stat),-0.169,-0.141,-0.130,-0.149
+,,,(0.121),(0.128),(0.126),(0.123)
+Ordenaciones simples (sin machine learning),10 % peor,Mayor value added,-0.173,-0.170,-0.170,-0.209
+,,,(0.176),(0.175),(0.176),(0.177)
+Ordenaciones simples (sin machine learning),10 % peor,Menor expense ratio,-0.220*,-0.175,-0.190,-0.215*
+,,,(0.132),(0.130),(0.128),(0.127)
+Ordenaciones simples (sin machine learning),Larga-corta (10 % mejor - 10 % peor),Mayor realized alpha lagged,0.880*,0.857*,0.830*,0.881*
+,,,(0.470),(0.464),(0.468),(0.453)
+Ordenaciones simples (sin machine learning),Larga-corta (10 % mejor - 10 % peor),Mayor alpha (intercept t-stat),0.298,0.250,0.201,0.188
+,,,(0.313),(0.311),(0.304),(0.292)
+Ordenaciones simples (sin machine learning),Larga-corta (10 % mejor - 10 % peor),Mayor value added,0.331,0.316,0.308,0.352
+,,,(0.319),(0.318),(0.318),(0.318)
+Ordenaciones simples (sin machine learning),Larga-corta (10 % mejor - 10 % peor),Menor expense ratio,0.186*,0.164,0.181*,0.202**
+,,,(0.108),(0.106),(0.103),(0.102)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Gradient boosting,0.035,0.039,0.015,-0.014
+,,,(0.276),(0.254),(0.251),(0.250)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Random forest,-0.106,-0.131,-0.145,-0.166
+,,,(0.217),(0.212),(0.210),(0.208)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Elastic net,0.158,0.154,0.129,0.119
+,,,(0.257),(0.238),(0.240),(0.234)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),OLS,0.159,0.155,0.129,0.114
+,,,(0.256),(0.237),(0.239),(0.231)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Equally weighted,-0.102,-0.093,-0.097,-0.119
+,,,(0.083),(0.079),(0.078),(0.077)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Asset weighted,-0.121,-0.138*,-0.137*,-0.143*
+,,,(0.083),(0.080),(0.081),(0.080)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Gradient boosting,-0.034,-0.068,-0.050,-0.134
+,,,(0.259),(0.257),(0.252),(0.259)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Random forest,0.241,0.209,0.230,0.168
+,,,(0.229),(0.226),(0.223),(0.223)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Elastic net,-0.363,-0.390*,-0.375*,-0.412*
+,,,(0.225),(0.219),(0.218),(0.224)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,OLS,-0.335,-0.376*,-0.361*,-0.402*
+,,,(0.228),(0.216),(0.215),(0.222)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Gradient boosting,0.069,0.107,0.065,0.121
+,,,(0.391),(0.405),(0.394),(0.401)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Random forest,-0.346,-0.340,-0.374,-0.334
+,,,(0.288),(0.294),(0.288),(0.290)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Elastic net,0.521,0.544,0.504,0.531
+,,,(0.369),(0.369),(0.371),(0.372)
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),OLS,0.494,0.532,0.490,0.516
+,,,(0.371),(0.371),(0.370),(0.373)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Gradient boosting,-0.263,-0.294,-0.315,-0.311
+,,,(0.257),(0.223),(0.224),(0.222)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Random forest,-0.234,-0.294,-0.310,-0.340
+,,,(0.304),(0.283),(0.284),(0.280)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Elastic net,-0.161,-0.163,-0.179,-0.152
+,,,(0.256),(0.234),(0.241),(0.236)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),OLS,-0.103,-0.103,-0.112,-0.093
+,,,(0.231),(0.207),(0.215),(0.209)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Equally weighted,-0.102,-0.093,-0.097,-0.119
+,,,(0.083),(0.079),(0.078),(0.077)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Asset weighted,-0.121,-0.138*,-0.137*,-0.143*
+,,,(0.083),(0.080),(0.081),(0.080)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Gradient boosting,0.234,0.202,0.205,0.139
+,,,(0.235),(0.230),(0.230),(0.230)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Random forest,-0.040,-0.062,-0.053,-0.122
+,,,(0.261),(0.242),(0.244),(0.246)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Elastic net,-0.301,-0.315,-0.317,-0.367*
+,,,(0.220),(0.215),(0.215),(0.219)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,OLS,-0.230,-0.248,-0.258,-0.294
+,,,(0.211),(0.203),(0.201),(0.203)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.496,-0.496,-0.521,-0.450
+,,,(0.389),(0.386),(0.386),(0.388)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Random forest,-0.195,-0.232,-0.257,-0.218
+,,,(0.413),(0.416),(0.419),(0.416)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Elastic net,0.140,0.152,0.138,0.215
+,,,(0.382),(0.380),(0.387),(0.388)
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),OLS,0.127,0.145,0.146,0.200
+,,,(0.340),(0.338),(0.340),(0.340)

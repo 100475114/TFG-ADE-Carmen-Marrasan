@@ -115,6 +115,32 @@ Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Long
 Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Long-only (10 % superior),Equally weighted,-0.129***,(0.038),43
 Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,10 % inferior,Gradient boosting,0.011,(0.196),43
 Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.103,(0.262),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Gradient boosting,0.224,(0.154),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Random forest,-0.063,(0.089),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Elastic net,0.154,(0.194),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),OLS,0.193,(0.174),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Equally weighted,-0.129***,(0.038),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Gradient boosting,-0.106,(0.179),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Random forest,0.036,(0.138),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Elastic net,-0.193,(0.208),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,OLS,-0.216,(0.212),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Gradient boosting,0.330,(0.305),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Random forest,-0.098,(0.183),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Elastic net,0.347,(0.390),43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),OLS,0.409,(0.373),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Gradient boosting,0.028,(0.126),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Random forest,0.054,(0.153),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Elastic net,0.038,(0.152),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),OLS,0.079,(0.131),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Equally weighted,-0.080**,(0.038),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Gradient boosting,0.022,(0.202),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Random forest,-0.124,(0.177),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Elastic net,-0.143,(0.236),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,OLS,-0.113,(0.204),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Gradient boosting,0.007,(0.317),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Random forest,0.178,(0.286),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Elastic net,0.181,(0.377),43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),OLS,0.192,(0.321),43
 Con variables de ETFs sin winsorizar,Long-only (10 % superior),Gradient boosting,-0.042,(0.125),43
 Con variables de ETFs sin winsorizar,Long-only (10 % superior),Random forest,0.057,(0.175),43
 Con variables de ETFs sin winsorizar,Long-only (10 % superior),Elastic net,-0.036,(0.131),43

@@ -1,0 +1,49 @@
+prueba,tipo,cartera,FF3+MOM,FF5,FF5+MOM,FF5+MOM+LIQ
+Todos los ETFs,Long-only (10 % superior),alpha medio 1 m,0.186,0.396**,0.407**,0.199
+,,,(0.251),(0.190),(0.189),(0.247)
+Todos los ETFs,Long-only (10 % superior),alpha medio 3 m,0.061,0.118,0.103,-0.112
+,,,(0.199),(0.234),(0.225),(0.371)
+Todos los ETFs,Long-only (10 % superior),alpha medio 6 m,-0.237,-0.194,-0.203,-0.432*
+,,,(0.202),(0.203),(0.199),(0.229)
+Todos los ETFs,Long-only (10 % superior),alpha medio 12 m,-0.323**,-0.266**,-0.286**,-0.485**
+,,,(0.148),(0.131),(0.121),(0.225)
+Todos los ETFs,10 % inferior,alpha medio 1 m,-0.462,-0.537**,-0.557**,-0.716***
+,,,(0.283),(0.203),(0.208),(0.178)
+Todos los ETFs,10 % inferior,alpha medio 3 m,-0.463**,-0.369,-0.347,-0.288
+,,,(0.195),(0.226),(0.226),(0.304)
+Todos los ETFs,10 % inferior,alpha medio 6 m,-0.344*,-0.319*,-0.299,-0.360*
+,,,(0.199),(0.179),(0.178),(0.189)
+Todos los ETFs,10 % inferior,alpha medio 12 m,-0.019,-0.054,-0.037,-0.271*
+,,,(0.068),(0.107),(0.099),(0.145)
+Todos los ETFs,Larga-corta (10 % superior - 10 % inferior),alpha medio 1 m,0.648,0.933***,0.964***,0.915**
+,,,(0.486),(0.319),(0.324),(0.375)
+Todos los ETFs,Larga-corta (10 % superior - 10 % inferior),alpha medio 3 m,0.524,0.488,0.450,0.176
+,,,(0.360),(0.439),(0.426),(0.646)
+Todos los ETFs,Larga-corta (10 % superior - 10 % inferior),alpha medio 6 m,0.108,0.126,0.096,-0.072
+,,,(0.361),(0.362),(0.355),(0.342)
+Todos los ETFs,Larga-corta (10 % superior - 10 % inferior),alpha medio 12 m,-0.304*,-0.212,-0.249,-0.214
+,,,(0.165),(0.186),(0.166),(0.299)
+Sin Sector Equity,Long-only (10 % superior),alpha medio 1 m,-0.104,0.054,0.032,-0.175
+,,,(0.209),(0.215),(0.220),(0.239)
+Sin Sector Equity,Long-only (10 % superior),alpha medio 3 m,-0.329,-0.252,-0.285,-0.595
+,,,(0.250),(0.301),(0.302),(0.415)
+Sin Sector Equity,Long-only (10 % superior),alpha medio 6 m,-0.233,-0.155,-0.178,-0.510**
+,,,(0.230),(0.250),(0.251),(0.238)
+Sin Sector Equity,Long-only (10 % superior),alpha medio 12 m,-0.264***,-0.255**,-0.282***,-0.523***
+,,,(0.082),(0.095),(0.097),(0.154)
+Sin Sector Equity,10 % inferior,alpha medio 1 m,-0.240,-0.245,-0.289*,-0.376
+,,,(0.198),(0.170),(0.169),(0.251)
+Sin Sector Equity,10 % inferior,alpha medio 3 m,-0.241,-0.199,-0.201,-0.155
+,,,(0.229),(0.232),(0.238),(0.292)
+Sin Sector Equity,10 % inferior,alpha medio 6 m,-0.353**,-0.296*,-0.302*,-0.327*
+,,,(0.166),(0.166),(0.168),(0.176)
+Sin Sector Equity,10 % inferior,alpha medio 12 m,-0.117,-0.097,-0.105,-0.306*
+,,,(0.083),(0.096),(0.094),(0.175)
+Sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),alpha medio 1 m,0.136,0.300,0.320,0.201
+,,,(0.370),(0.362),(0.368),(0.456)
+Sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),alpha medio 3 m,-0.088,-0.052,-0.084,-0.440
+,,,(0.437),(0.493),(0.500),(0.667)
+Sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),alpha medio 6 m,0.121,0.141,0.124,-0.183
+,,,(0.371),(0.397),(0.396),(0.366)
+Sin Sector Equity,Larga-corta (10 % superior - 10 % inferior),alpha medio 12 m,-0.148,-0.158,-0.177,-0.218
+,,,(0.099),(0.120),(0.118),(0.243)

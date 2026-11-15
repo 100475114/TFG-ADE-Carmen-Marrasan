@@ -107,3 +107,27 @@ gb_interacciones,2023-01,Gradient boosting,"max_depth = 2, eta = 0.3, colsample 
 gb_interacciones,2024-01,Gradient boosting,"max_depth = 2, eta = 0.3, colsample = 0.8, subsample = 0.75, nrounds = 50",0.021499798249137
 gb_interacciones,2025-01,Gradient boosting,"max_depth = 2, eta = 0.3, colsample = 0.6, subsample = 0.5, nrounds = 50",0.0221417139342615
 gb_interacciones,2026-01,Gradient boosting,"max_depth = 2, eta = 0.3, colsample = 0.6, subsample = 1, nrounds = 50",0.0234098344345838
+pocas_variables,2023-01,Elastic net,"alpha = 1, lambda = 0.000327587",0.0234982477175975
+pocas_variables,2023-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.6, subsample = 1, nrounds = 50",0.0237272514318386
+pocas_variables,2023-01,Random forest,mtry = 2,0.0242151796565215
+pocas_variables,2024-01,Elastic net,"alpha = 1, lambda = 0.000195748",0.0208809863505587
+pocas_variables,2024-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.6, subsample = 1, nrounds = 50",0.0211275053653156
+pocas_variables,2024-01,Random forest,mtry = 2,0.0217189349150662
+pocas_variables,2025-01,Elastic net,"alpha = 1, lambda = 0.00014625",0.0219480386779806
+pocas_variables,2025-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.8, subsample = 1, nrounds = 50",0.0220647053839857
+pocas_variables,2025-01,Random forest,mtry = 2,0.0223925293687633
+pocas_variables,2026-01,Elastic net,"alpha = 0.1, lambda = 3.19711e-06",0.0231190746480899
+pocas_variables,2026-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.8, subsample = 0.5, nrounds = 50",0.0231511130407824
+pocas_variables,2026-01,Random forest,mtry = 2,0.0238335018186734
+alpha_bruto,2023-01,Elastic net,"alpha = 1, lambda = 0.00032685",0.0236844016777227
+alpha_bruto,2023-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.8, subsample = 1, nrounds = 50",0.0238615340150136
+alpha_bruto,2023-01,Random forest,mtry = 2,0.0240625574970844
+alpha_bruto,2024-01,Elastic net,"alpha = 1, lambda = 0.000180451",0.0211327374196478
+alpha_bruto,2024-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.6, subsample = 1, nrounds = 50",0.0212395179815531
+alpha_bruto,2024-01,Random forest,mtry = 2,0.021656390973656
+alpha_bruto,2025-01,Elastic net,"alpha = 1, lambda = 0.00014651",0.0219382486650831
+alpha_bruto,2025-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.6, subsample = 1, nrounds = 50",0.0220356161077453
+alpha_bruto,2025-01,Random forest,mtry = 2,0.0220946875546828
+alpha_bruto,2026-01,Elastic net,"alpha = 1, lambda = 0.000319941",0.0231383620478678
+alpha_bruto,2026-01,Gradient boosting,"max_depth = 1, eta = 0.3, colsample = 0.8, subsample = 0.75, nrounds = 50",0.0232822152674206
+alpha_bruto,2026-01,Random forest,mtry = 2,0.0236894855224795

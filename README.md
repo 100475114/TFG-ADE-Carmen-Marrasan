@@ -32,8 +32,12 @@ Otras opciones:
                                                      # de la ejecución normal): alpha y betas sin t-stat, random
                                                      # forest con 1.000 árboles, gradient boosting con profundidad
                                                      # 2 y con interacciones rendimiento x actividad
-    python ejecutar_todo.py --todo-completo          # TODO desde cero con los mismos datos: etapas, pruebas de la
-                                                     # tutoría y todas las pruebas de robustez (unas 9-10 horas)
+    python ejecutar_todo.py --pruebas-tutoria-2      # pruebas de la tutoría del 13-11-2026 (unas 2 horas, después
+                                                     # de la ejecución normal): modelo con 5 variables, target en
+                                                     # alpha bruto y, en la evaluación, método 2 con rentabilidades
+                                                     # diarias, persistencia del alpha y aprendizaje por año
+    python ejecutar_todo.py --todo-completo          # TODO desde cero con los mismos datos: etapas, pruebas de las
+                                                     # dos tutorías y todas las pruebas de robustez (unas 11-12 horas)
     python scripts/machine_learning.py evaluar       # solo la evaluación (minutos): rehace las tablas con las
                                                      # predicciones que ya existan
 

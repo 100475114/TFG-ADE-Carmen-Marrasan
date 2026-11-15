@@ -115,6 +115,32 @@ Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Long
 Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Long-only (10 % superior),Equally weighted,-0.12889190955368823,0.03828521469692381,0.0016369250643944759,43
 Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,10 % inferior,Gradient boosting,0.010730763887276491,0.1964791247896307,0.9567039328780322,43
 Gradient boosting con profundidad 2 e interacciones rendimiento x actividad,Larga-corta (10 % superior - 10 % inferior),Gradient boosting,-0.10313738279130961,0.2616398369531693,0.6954307843933856,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Gradient boosting,0.22368200250719555,0.15407772079899626,0.15400120215616084,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Random forest,-0.0628095683579503,0.08900524618858781,0.48428068627133336,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Elastic net,0.15416211863880888,0.1942712577526752,0.4319234624776769,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),OLS,0.19287785484196135,0.17359366816098817,0.2728507477016583,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Long-only (10 % superior),Equally weighted,-0.12889190955368823,0.03828521469692381,0.0016369250643944759,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Gradient boosting,-0.10619855970106669,0.17937566971587487,0.5569939996313145,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Random forest,0.03565098415790214,0.1382371544600594,0.7977457099678069,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,Elastic net,-0.19269720072945945,0.20760506763308964,0.3586122155884919,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",10 % inferior,OLS,-0.2161077342708035,0.2123557393206108,0.31466220749564816,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Gradient boosting,0.3298805622082622,0.3049476982311087,0.28553080893280364,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Random forest,-0.09846055251585241,0.18269867445176194,0.5927851994980612,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),Elastic net,0.3468593193682682,0.38967026335268107,0.3784637619357478,43
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Larga-corta (10 % superior - 10 % inferior),OLS,0.40898558911276445,0.37256890777254215,0.27856964534464806,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Gradient boosting,0.02846184055786678,0.12618905255593232,0.8226459943144483,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Random forest,0.053549961365794235,0.15251264545430807,0.7272549495227756,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Elastic net,0.038145130182068575,0.15182065327780583,0.8028451022555397,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),OLS,0.0788904198742578,0.1313451496261956,0.5513111613642183,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Long-only (10 % superior),Equally weighted,-0.07998223950142733,0.038299044849079165,0.042866165496319816,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Gradient boosting,0.021868844535174053,0.2019464273358136,0.9142810926455063,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Random forest,-0.12407034792490149,0.17699126941405674,0.48717073532663624,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,Elastic net,-0.14314538133589855,0.23611762106298612,0.5476142509926872,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",10 % inferior,OLS,-0.11322654849358083,0.20441322480888782,0.5825776484670429,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Gradient boosting,0.006592996022692688,0.31749147560527813,0.9835307429226426,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Random forest,0.1776203092906957,0.28591657625081407,0.5378047687343419,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),Elastic net,0.18129051151796707,0.3766609113584395,0.632794717699553,43
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Larga-corta (10 % superior - 10 % inferior),OLS,0.19211696836783868,0.3208192038721444,0.5525009504435506,43
 Con variables de ETFs sin winsorizar,Long-only (10 % superior),Gradient boosting,-0.04172328163811521,0.12485927968952536,0.7399198836143615,43
 Con variables de ETFs sin winsorizar,Long-only (10 % superior),Random forest,0.05675562540145957,0.17548694349270538,0.7479836391152309,43
 Con variables de ETFs sin winsorizar,Long-only (10 % superior),Elastic net,-0.036383842650043824,0.13113481359351037,0.7827928787650291,43

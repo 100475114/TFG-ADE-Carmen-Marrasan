@@ -25,10 +25,15 @@ Uso (desde esta carpeta, o con la ruta completa del fichero):
         # betas; alpha y betas sin t-stat; random forest con 1.000 árboles; gradient boosting con profundidad 2; y
         # con profundidad 2 e interacciones solo entre rendimiento y actividad. Al final repite la evaluación.
         # Unas 2 horas.
+    python ejecutar_todo.py --pruebas-tutoria-2
+        # pruebas de la tutoría del 13-11-2026, después de la ejecución normal: modelo con 5 variables (comisión,
+        # alpha pasado, value added, R2 y market beta t-stat) y target en alpha bruto (antes de comisiones). Al
+        # final repite la evaluación, que añade el método 2 con rentabilidades diarias, la persistencia del alpha,
+        # el aprendizaje por año y el alpha neto frente al bruto. Unas 2 horas.
     python ejecutar_todo.py --todo-completo
-        # TODO desde cero, en este orden: limpieza, variables, escenarios principales (con SHAP), pruebas de la
-        # tutoría, robustez sin winsorizar, robustez del diseño y la evaluación final, que lo reúne todo en
-        # resultados/resultados_ml/tablas_machine_learning.xlsx. Unas 9-10 horas: se puede dejar de noche.
+        # TODO desde cero, en este orden: limpieza, variables, escenarios principales (con SHAP), pruebas de las
+        # dos tutorías, robustez sin winsorizar, robustez del diseño y la evaluación final, que lo reúne todo en
+        # resultados/resultados_ml/tablas_machine_learning.xlsx. Unas 11-12 horas: se puede dejar de noche.
 
 Etapas:
     1. limpieza   scripts/limpieza_muestra.py       datos_entrada/        -> resultados/datos_limpios/
@@ -136,15 +141,17 @@ def robustez_diseno(entorno_prueba):
 
 
 ESCENARIOS_TUTORIA = ["alpha_tstats_betas", "alpha_betas", "rf_1000", "gb_prof2", "gb_interacciones"]
+ESCENARIOS_TUTORIA2 = ["pocas_variables", "alpha_bruto"]
 
 
-def pruebas_tutoria(entorno_prueba, evaluar=True, seguir_si_falla=False):
-    """Pruebas de la tutoría del 6-11-2026. Se guardan en resultados_ml junto a los escenarios principales.
-    Con seguir_si_falla (ejecución completa de noche), si una prueba falla se avisa y se sigue con las demás."""
+def pruebas_tutoria(entorno_prueba, evaluar=True, seguir_si_falla=False, escenarios=None):
+    """Pruebas de la tutoría del 6-11-2026 (o las de `escenarios`). Se guardan en resultados_ml junto a los
+    escenarios principales. Con seguir_si_falla (ejecución completa de noche), si una prueba falla se avisa y se
+    sigue con las demás."""
     if not (RESULTADOS / "resultados_ml" / "predicciones_oos_base.csv.gz").exists():
         sys.exit("Antes hay que ejecutar la etapa ml normal (python ejecutar_todo.py ml).")
     cmd_ml = ETAPAS["ml"]
-    for esc in ESCENARIOS_TUTORIA:
+    for esc in (escenarios or ESCENARIOS_TUTORIA):
         ETAPAS["ml"] = ["machine_learning.py", "entrenar", esc]
         try:
             ejecutar("ml", entorno_prueba)
@@ -167,6 +174,7 @@ def todo_completo(entorno_prueba):
     ejecutar("variables")
     ejecutar("ml", entorno_prueba)            # escenarios principales, SHAP y evaluación
     pruebas_tutoria(entorno_prueba, evaluar=False, seguir_si_falla=True)
+    pruebas_tutoria(entorno_prueba, evaluar=False, seguir_si_falla=True, escenarios=ESCENARIOS_TUTORIA2)
     robustez_sin_winsorizar(entorno_prueba)
     robustez_diseno(entorno_prueba)           # termina con la evaluación principal
 
@@ -183,6 +191,9 @@ def main():
     ap.add_argument("--pruebas-tutoria", action="store_true",
                     help="pruebas de la tutoría del 6-11-2026 (alpha y betas sin t-stat, 1.000 árboles, "
                          "profundidad 2 e interacciones rendimiento x actividad)")
+    ap.add_argument("--pruebas-tutoria-2", action="store_true",
+                    help="pruebas de la tutoría del 13-11-2026 (modelo con 5 variables y alpha bruto) y evaluación, "
+                         "que añade el método 2 diario, la persistencia y el aprendizaje por año")
     ap.add_argument("--todo-completo", action="store_true",
                     help="todo desde cero: etapas, pruebas de la tutoría y todas las pruebas de robustez")
     a = ap.parse_args()
@@ -196,6 +207,8 @@ def main():
         todo_completo(entorno_prueba)
     elif a.pruebas_tutoria:
         pruebas_tutoria(entorno_prueba)
+    elif a.pruebas_tutoria_2:
+        pruebas_tutoria(entorno_prueba, escenarios=ESCENARIOS_TUTORIA2)
     elif a.robustez_sin_winsorizar:
         robustez_sin_winsorizar(entorno_prueba)
     elif a.robustez_diseno:

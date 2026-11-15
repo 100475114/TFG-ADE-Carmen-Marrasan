@@ -1,0 +1,61 @@
+escenario,modelo,periodo,meses,obs. de entrenamiento (media),R2 OOS (%),IC de Spearman medio,% meses IC > 0,larga-corta método 1 (%),t tendencia (NW)
+Principal,OLS,2023,11,4197.454545454545,-3.7992352426095666,-0.0760963201785402,54.54545454545454,-0.6223723602454939,
+Principal,OLS,2024,12,7013.083333333333,-0.3043717688219205,-0.01751035200409388,50.0,-0.15845096450830493,
+Principal,OLS,2025,12,10795.083333333334,0.35100977029527414,0.01947340363998443,41.66666666666667,0.6062413008224453,
+Principal,OLS,2026,8,14560.0,0.029718335719741695,0.02365036583440463,50.0,0.9128631275279091,
+Principal,OLS,Tendencia del IC (pendiente por año),43,,,0.03403822257795402,,,2.1681034646491257
+Principal,Elastic net,2023,11,4197.454545454545,-2.465948517465133,-0.13967320565591418,36.36363636363637,-1.0213137614908627,
+Principal,Elastic net,2024,12,7013.083333333333,-0.041163200220939444,-0.02044556671733613,50.0,-0.2475424860984642,
+Principal,Elastic net,2025,12,10795.083333333334,0.7287292220962804,0.03793168315849416,41.66666666666667,0.6277027917782368,
+Principal,Elastic net,2026,8,14560.0,0.16565693131868064,0.030395065817825806,50.0,1.131215746148883,
+Principal,Elastic net,Tendencia del IC (pendiente por año),43,,,0.05713073224079461,,,3.320349499872237
+Principal,Gradient boosting,2023,11,4197.454545454545,-4.045835992546709,-0.05605205639058639,36.36363636363637,-0.8510137598191658,
+Principal,Gradient boosting,2024,12,7013.083333333333,-0.9041956362635828,-0.0505147729664763,41.66666666666667,-0.4769510890535242,
+Principal,Gradient boosting,2025,12,10795.083333333334,-0.7387130747723125,0.003231164528618056,41.66666666666667,0.3205611535059716,
+Principal,Gradient boosting,2026,8,14560.0,-0.0719941707491456,-0.05332656035045544,50.0,1.173368962719871,
+Principal,Gradient boosting,Tendencia del IC (pendiente por año),43,,,0.010074032289617327,,,0.7459869044734029
+Principal,Random forest,2023,11,4197.454545454545,-6.9451144563601686,-0.06313655974813583,36.36363636363637,-0.7436753967022056,
+Principal,Random forest,2024,12,7013.083333333333,-0.6614404839495824,0.011079840574002901,50.0,0.42948878612959035,
+Principal,Random forest,2025,12,10795.083333333334,-1.981254181807346,0.04659155784760425,50.0,0.6350312355298862,
+Principal,Random forest,2026,8,14560.0,-1.6782876333709895,-0.009518424358130478,62.5,0.9012898227952798,
+Principal,Random forest,Tendencia del IC (pendiente por año),43,,,0.022322107065876978,,,1.1687595902599863
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",OLS,2023,11,4197.454545454545,-1.4064413614477633,-0.0031831738759927545,54.54545454545454,-0.0555189364535855,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",OLS,2024,12,7013.083333333333,0.25882764857056983,-0.05088337704489581,41.66666666666667,-0.0550260730934318,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",OLS,2025,12,10795.083333333334,0.8187592574348757,0.02790824890773067,50.0,0.7849677143793338,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",OLS,2026,8,14560.0,0.5958864059347646,0.06324100398022893,62.5,1.1797236171759367,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",OLS,Tendencia del IC (pendiente por año),43,,,0.023470860679057327,,,0.9685466072762985
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Elastic net,2023,11,4197.454545454545,-0.8312938779139634,-0.03281161251506226,27.27272727272727,-0.4141535794030919,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Elastic net,2024,12,7013.083333333333,0.41571320999023165,-0.05031089673958245,41.66666666666667,0.029207094637309732,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Elastic net,2025,12,10795.083333333334,0.8061919047657073,0.029779127537054115,50.0,0.8630689175301528,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Elastic net,2026,8,14560.0,0.5556142922504281,0.05991596997108059,62.5,1.095415995032499,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Elastic net,Tendencia del IC (pendiente por año),43,,,0.030209411572805375,,,1.294910237624686
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Gradient boosting,2023,11,4197.454545454545,-3.4385443755582834,0.00462375488020271,63.63636363636363,-0.17701629195941335,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Gradient boosting,2024,12,7013.083333333333,-0.5885206690010802,-0.030516696470119415,41.66666666666667,0.16828009178930778,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Gradient boosting,2025,12,10795.083333333334,0.18219337836907767,-0.008246694966380657,41.66666666666667,0.4443369605766639,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Gradient boosting,2026,8,14560.0,0.34441386292335396,0.03851594830964947,50.0,1.097579844764645,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Gradient boosting,Tendencia del IC (pendiente por año),43,,,0.006078966847543757,,,0.38467078607644567
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Random forest,2023,11,4197.454545454545,-8.709361552386063,-0.03152478476812083,45.45454545454545,-0.8097185087858427,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Random forest,2024,12,7013.083333333333,-3.4102967183663013,-0.0029011671431943913,41.66666666666667,0.05776143080140564,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Random forest,2025,12,10795.083333333334,-3.8621849858064605,-0.012215096817414265,50.0,0.1581980434823186,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Random forest,2026,8,14560.0,-2.3758709247684973,-0.01853557129529944,50.0,0.2601982683822399,
+"Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)",Random forest,Tendencia del IC (pendiente por año),43,,,0.0001696897445678987,,,0.01993864401255257
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",OLS,2023,11,4197.454545454545,-3.9553447562743482,-0.06958268603769203,54.54545454545454,-0.5658746367445212,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",OLS,2024,12,7013.083333333333,-0.7667273651189799,-0.011911682831536374,50.0,-0.1376677959970618,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",OLS,2025,12,10795.083333333334,0.10706240276771029,0.01630971591102349,41.66666666666667,0.7199415934330649,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",OLS,2026,8,14560.0,0.013821904647726146,0.018340616457154048,50.0,0.9372956343468448,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",OLS,Tendencia del IC (pendiente por año),43,,,0.028494635401683264,,,1.8778507084121339
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Elastic net,2023,11,4197.454545454545,-2.6070933222891446,-0.12707398739183381,54.54545454545454,-0.8475375493578404,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Elastic net,2024,12,7013.083333333333,-0.5058515687142329,-0.01281483243276544,50.0,-0.09584206995842441,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Elastic net,2025,12,10795.083333333334,0.4835990899559883,0.03414915561125928,41.66666666666667,0.7364549954235068,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Elastic net,2026,8,14560.0,0.14803738521022014,0.02810236462987975,50.0,1.1788812415784797,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Elastic net,Tendencia del IC (pendiente por año),43,,,0.05004113735285989,,,3.029242142745931
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Gradient boosting,2023,11,4197.454545454545,-4.175815128958749,-0.05024707124405085,45.45454545454545,-0.6732133828739509,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Gradient boosting,2024,12,7013.083333333333,-1.365133685225195,-0.0473365524501283,41.66666666666667,-0.4281466707455422,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Gradient boosting,2025,12,10795.083333333334,-0.8205903759112676,0.010260731184663767,41.66666666666667,0.35519864943486584,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Gradient boosting,2026,8,14560.0,0.10059358895313508,-0.018316717118745045,50.0,1.07052778703967,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Gradient boosting,Tendencia del IC (pendiente por año),43,,,0.01818893673001616,,,1.4016143228598872
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Random forest,2023,11,4197.454545454545,-7.442965919854716,-0.07460365620088677,36.36363636363637,-0.7590499688795405,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Random forest,2024,12,7013.083333333333,-1.2130174368413016,0.009483222565505366,41.66666666666667,0.3930153176975412,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Random forest,2025,12,10795.083333333334,-2.5669347898372274,0.03456954013505784,50.0,0.4800603131530749,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Random forest,2026,8,14560.0,-1.7365869895864527,-0.014308426102162514,62.5,0.6887894233709334,
+"Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)",Random forest,Tendencia del IC (pendiente por año),43,,,0.02336839398933503,,,1.2532858246073253

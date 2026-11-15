@@ -22,6 +22,13 @@ Uso (normalmente a través de ejecutar_todo.py, en la carpeta del proyecto; las 
     python scripts/machine_learning.py entrenar gb_prof2      # gradient boosting con profundidad 2 fija
     python scripts/machine_learning.py entrenar gb_interacciones  # profundidad 2 y solo interacciones
                                                               # rendimiento x actividad
+    Pruebas de la tutoría del 13-11-2026 (ejecutar_todo.py --pruebas-tutoria-2):
+    python scripts/machine_learning.py entrenar pocas_variables   # 5 predictores: comisión, alpha pasado, value
+                                                              # added, R2 y market beta t-stat
+    python scripts/machine_learning.py entrenar alpha_bruto   # target = alpha antes de comisiones
+    Las otras tres pruebas de esa tutoría no reentrenan y las hace 'evaluar': método 2 con rentabilidades diarias
+    (tabla_metodo2_diario), persistencia del alpha (tabla_persistencia*) y aprendizaje por año
+    (tabla_aprendizaje_por_anio); además, alpha neto frente a bruto (tabla_alpha_bruto*).
     python scripts/machine_learning.py shap                   # figuras 2-9 (importancia e interacciones SHAP)
     python scripts/machine_learning.py evaluar                # tablas 3-6, figuras 1, 10 y 11, robustez, ordenaciones
                                                               # simples, costes y contrastes (los escenarios que falten
@@ -110,6 +117,9 @@ PRED_ALPHA_BETAS = [SIN_TSTAT.get(c, c) for c in PRED_PAPER]
 # Interacciones del paper (figuras 6 y 7): rendimiento pasado x actividad
 RENDIMIENTO = ["realized alpha lagged", "alpha (intercept t-stat)", "value added"]
 ACTIVIDAD = ["R2", "market beta t-stat"]
+# Tutoría del 13-11-2026: modelo con pocas variables (posible sobreajuste con 17). Son las de rendimiento pasado y
+# actividad de las figuras 6 y 7 del paper, con la comisión en lugar del t-stat del alpha
+PRED_REDUCIDO = ["expense ratio", "realized alpha lagged", "value added", "R2", "market beta t-stat"]
 TARGET = "realized alpha"
 MODELOS = ["ols", "enet", "gb", "rf"]
 NOMBRE = {"ols": "OLS", "enet": "Elastic net", "gb": "Gradient boosting", "rf": "Random forest",
@@ -131,9 +141,18 @@ ESCENARIOS = {
     "gb_prof2": {"predictores": PRED_PAPER, "cv": "temporal", "modelos": ["gb"], "gb_profundidad": 2},
     "gb_interacciones": {"predictores": PRED_PAPER, "cv": "temporal", "modelos": ["gb"], "gb_profundidad": 2,
                          "gb_interacciones": (RENDIMIENTO, ACTIVIDAD)},
+    # Pruebas de la tutoría del 13-11-2026; se ejecutan con ejecutar_todo.py --pruebas-tutoria-2.
+    # pocas_variables: los cuatro modelos con 5 predictores. alpha_bruto: el target es el alpha antes de comisiones
+    # (alpha neto + comisión anual / 12), para separar la habilidad del efecto mecánico de la comisión
+    "pocas_variables": {"predictores": PRED_REDUCIDO, "cv": "temporal"},
+    "alpha_bruto": {"predictores": PRED_PAPER, "cv": "temporal", "bruto": True},
 }
 ESCENARIOS_PRINCIPALES = ["base", "cv_5fold", "con_etf"]            # los que ejecuta 'todo'
 ESCENARIOS_TUTORIA = ["alpha_tstats_betas", "alpha_betas", "rf_1000", "gb_prof2", "gb_interacciones"]
+ESCENARIOS_TUTORIA2 = ["pocas_variables", "alpha_bruto"]
+NW_LAGS_DIARIO = 21            # método 2 con rentabilidades diarias: Newey-West con un mes de días hábiles
+DIAS_MES = 21                  # el alpha diario se multiplica por 21 para expresarlo en % mensual
+PERSISTENCIA_MESES = [1, 3, 6, 12]   # alpha medio de los últimos k meses para las carteras de persistencia
 INICIO_TENENCIA = pd.Period("2023-01", "M")   # trimestral: primera cartera en el 1T de 2023 (formada en dic-2022)
 CV_MIN_TRAIN_TRIM = 3          # trimestral: mínimo de trimestres de entrenamiento en cada bloque de validación
 NW_LAGS_TRIM = 4               # trimestral: Newey-West con 4 retardos (un año) en la precisión de las predicciones
@@ -207,6 +226,32 @@ def factores_mensuales():
     liq.index = pd.PeriodIndex(liq["mes"], freq="M")
     f["LIQ"] = liq["innov"]  # columna 3 del fichero, como LIQ[,c(1,3)] en el código del paper
     return f * 100, fuente
+
+
+def factores_diarios():
+    """Factores diarios en % (FF5 y momentum de Ken French) y los mismos factores con un día de retraso (_1), para
+    la versión de Dimson. No hay LIQ diario: el de Pástor y Stambaugh es mensual."""
+    d5 = _leer_ff(rutas.FF5_DIARIO, ["MKT", "SMB", "HML", "RMW", "CMA", "RF"])
+    dm = _leer_ff(rutas.MOM_DIARIO, ["MOM"])
+    d = d5.join(dm, how="inner") * 100
+    d.index = pd.to_datetime(d.index, format="%Y%m%d")
+    d = d.sort_index()
+    for c in ["MKT", "SMB", "HML", "RMW", "CMA", "MOM"]:
+        d[f"{c}_1"] = d[c].shift(1)
+    return d
+
+
+def comisiones_mensuales(brutas):
+    """Comisión total anual (%) de cada ETF en cada mes, para pasar del alpha neto al bruto (alpha + comisión / 12):
+    la de la última memoria anual publicada (la variable expense ratio); si falta, la del folleto actual (si está
+    entre 0 y 5 %); si tampoco hay, la mediana de los ETFs de ese mes."""
+    est = pd.read_csv(DIR_LIMPIOS / "etf_estaticos.csv", usecols=["isin", "er_folleto_actual"])
+    folleto = est.set_index("isin")["er_folleto_actual"]
+    folleto = folleto.where((folleto > 0) & (folleto <= 5))
+    c = brutas[["mes", "fundno", "expense_ratio"]].copy()
+    c["er"] = c["expense_ratio"].fillna(c["fundno"].map(folleto))
+    c["er"] = c["er"].fillna(c.groupby("mes")["er"].transform("median"))
+    return c.set_index(["mes", "fundno"])["er"]
 
 
 def precios_diarios(columna="dri"):
@@ -432,6 +477,11 @@ def entrenar(escenario):
     pred_cols, tipo_cv = cfg["predictores"], cfg["cv"]
     h = cfg.get("horizonte", 1)
     d = cargar_dataset(cfg.get("datos", "dataset_ml.csv.gz"))
+    if cfg.get("bruto"):
+        # Alpha bruto de t+1 = alpha neto + comisión anual / 12, con la comisión conocida al cierre de t (la del
+        # predictor expense ratio, con los respaldos de comisiones_mensuales). Las predicciones guardan este target
+        com = comisiones_mensuales(cargar_brutas())
+        d[TARGET] = d[TARGET] + com.reindex(list(zip(d["mes"], d["fundno"]))).to_numpy() / 1200
     oos = meses_oos(d, h)
     if os.environ.get("PRUEBA_MESES"):  # ejecución de prueba
         oos = oos[:int(os.environ["PRUEBA_MESES"])]
@@ -446,7 +496,8 @@ def entrenar(escenario):
         opc["restricciones"] = [[i, j] for i in ip for j in ia] + [[i] for i in range(len(pred_cols))
                                                                  if i not in ip + ia]
     log(f"Escenario {escenario}: {len(pred_cols)} predictores, CV {tipo_cv}, target "
-        f"{cfg.get('target') or 'sin transformar'}; modelos {', '.join(modelos)}"
+        f"{'alpha bruto (antes de comisiones)' if cfg.get('bruto') else cfg.get('target') or 'sin transformar'}; "
+        f"modelos {', '.join(modelos)}"
         + "".join(f"; {k} = {v}" for k, v in opc.items() if v and k != "restricciones")
         + ("; interacciones solo rendimiento x actividad" if "restricciones" in opc else "")
         + f"; {len(oos)} {periodo} fuera de muestra ({oos[0]} a {oos[-1]})")
@@ -507,20 +558,22 @@ class Carteras:
         self.dias = self.p.index
         self.mes_dia = self.dias.to_period("M")
 
-    def rentabilidad(self, isins, pesos, mes):
+    def rentabilidad(self, isins, pesos, mes, diaria=False):
         """Rentabilidad de la cartera en el mes `mes` y pesos finales (para el turnover).
         Cada posición evoluciona con su rentabilidad diaria (buy-and-hold). Si un ETF deja de
         cotizar, su valor se reparte entre los demás en proporción a su peso; si no queda
-        ninguno, se mantiene en liquidez con rentabilidad 0."""
+        ninguno, se mantiene en liquidez con rentabilidad 0. Con diaria=True devuelve la serie de
+        rentabilidades diarias de esa misma cartera dentro del mes (método 2 con datos diarios)."""
+        vacia = pd.Series(dtype=float) if diaria else np.nan
         isins = np.asarray(list(isins))
         w = np.asarray(pesos, float)
         sel = np.where(self.mes_dia == mes)[0]
         if len(sel) == 0 or len(isins) == 0:
-            return np.nan, {}
+            return vacia, {}
         esta = self.p.columns.get_indexer(isins) >= 0
         isins, w = isins[esta], w[esta]
         if len(isins) == 0 or w.sum() <= 0:   # ningún ETF con precios: no hay cartera ese mes
-            return np.nan, {}
+            return vacia, {}
         i0, i1 = sel[0] - 1, sel[-1] + 1
         P = self.p.iloc[i0:i1, self.p.columns.get_indexer(isins)].to_numpy(float)
         fechas = self.dias[i0:i1]
@@ -528,6 +581,7 @@ class Carteras:
         V = w / w.sum()
         liquidez = 0.0
         vivo = ~np.isnan(P[0])
+        valores = []
         for j in range(len(fechas)):
             if j > 0:
                 r = P[j] / P[j - 1] - 1
@@ -544,8 +598,12 @@ class Carteras:
                     V[vivo] += caja * V[vivo] / V[vivo].sum()
                 else:
                     liquidez += caja
+            valores.append(V.sum() + liquidez)
         tot = V.sum() + liquidez
         pesos_fin = {i: v / tot for i, v in zip(isins, V) if v > 0}
+        if diaria:   # el primer valor es el cierre del mes anterior (1): el producto de (1 + r) es la mensual
+            v = np.asarray(valores)
+            return pd.Series(v[1:] / v[:-1] - 1, index=fechas[1:]), pesos_fin
         return float(tot - 1), pesos_fin
 
 
@@ -569,10 +627,13 @@ def spreads_fin_de_mes():
     return s.T.fillna(s.median(axis=1)).T
 
 
-def series_carteras(preds, brutas, carteras, sufijo="", spreads=None):
+def series_carteras(preds, brutas, carteras, sufijo="", spreads=None, comisiones=None, com_out=None):
     """Rentabilidades mensuales de todas las carteras a partir de las predicciones fuera de muestra.
     Con `spreads`, a cada cartera se le resta en cada rebalanceo medio spread sobre el importe negociado
-    (diseño 13.1; la primera compra cuenta como rotación completa)."""
+    (diseño 13.1; la primera compra cuenta como rotación completa).
+    Con `comisiones` (comisiones_mensuales) y un diccionario `com_out`, guarda en com_out[mes][cartera] la comisión
+    mensual media de la cartera al formarla (en decimal), para pasar de su rentabilidad neta a la bruta. Es una
+    aproximación: usa los pesos iniciales y no la deriva de los pesos dentro del mes."""
     filas, turnover, composicion = [], {}, []
     pesos_prev = {}
     tna = brutas.set_index(["mes", "fundno"])["tna"]
@@ -580,6 +641,9 @@ def series_carteras(preds, brutas, carteras, sufijo="", spreads=None):
     for t, g in preds.groupby("mes"):
         h = t + 1
         fila = {"mes": str(h)}
+        if com_out is not None:
+            com_t = comisiones.xs(t, level=0) if t in comisiones.index.get_level_values(0) else pd.Series(dtype=float)
+            com_mes = com_out.setdefault(str(h), {})
         defs = {}
         for mod in mods:
             v = g[mod].to_numpy()
@@ -614,6 +678,9 @@ def series_carteras(preds, brutas, carteras, sufijo="", spreads=None):
         for nombre, (isins, w) in defs.items():
             r, w_fin = carteras.rentabilidad(isins, w, h)
             w_ini = dict(zip(isins, np.asarray(w, float) / np.sum(w))) if len(isins) else {}
+            if com_out is not None and w_ini:
+                er = com_t.reindex(list(w_ini)).fillna(com_t.median() if len(com_t) else 0.0).to_numpy()
+                com_mes[nombre] = float(np.dot(list(w_ini.values()), er)) / 1200
             if spreads is not None and np.isfinite(r):
                 prev = pesos_prev.get(nombre, {})
                 spr = spreads.loc[t] if t in spreads.index else pd.Series(dtype=float)
@@ -669,6 +736,50 @@ def series_carteras_horizonte(preds, brutas, carteras, horizonte):
     return rets
 
 
+def carteras_basicas(g, columnas, tna=None, t=None):
+    """10 % superior (_top10) y 10 % inferior (_bottom10) según cada columna de `columnas`, una lista de (columna,
+    sentido): una predicción, una característica o una señal de persistencia ('menor' invierte el orden, como la
+    comisión en las ordenaciones simples). Los ETFs sin valor en esa columna no entran en esa ordenación. Con `tna`,
+    también EW y AW. Mismos cortes que series_carteras."""
+    defs = {}
+    for col, sentido in columnas:
+        h = g[np.isfinite(g[col].to_numpy(float))]
+        if len(h) < 10:
+            continue
+        v = h[col].to_numpy(float) * (-1 if sentido == "menor" else 1)
+        sup, inf = pesos_top(v, UMBRAL_PRINCIPAL), v < np.quantile(v, 1 - UMBRAL_PRINCIPAL)
+        defs[f"{col}_top10"] = (h["fundno"][sup], np.ones(sup.sum()))
+        defs[f"{col}_bottom10"] = (h["fundno"][inf], np.ones(inf.sum()))
+    if tna is not None:
+        defs["ew"] = (g["fundno"], np.ones(len(g)))
+        w_aw = tna.reindex(list(zip([t] * len(g), g["fundno"]))).to_numpy()
+        ok = ~np.isnan(w_aw)
+        defs["aw"] = (g["fundno"][ok], w_aw[ok])
+    return defs
+
+
+def series_basicas(preds, brutas, carteras, columnas, diaria=False, benchmarks=True):
+    """Rentabilidades de las carteras de carteras_basicas, formadas al cierre de cada mes t y mantenidas el mes t+1
+    (buy-and-hold). Mensuales por defecto; con diaria=True, la serie diaria de esas mismas carteras."""
+    tna = brutas.set_index(["mes", "fundno"])["tna"] if benchmarks else None
+    filas, partes = [], {}
+    for t, g in preds.groupby("mes"):
+        defs = carteras_basicas(g, columnas, tna, t)
+        fila = {"mes": str(t + 1)}
+        for nombre, (isins, w) in defs.items():
+            r, _ = carteras.rentabilidad(isins, w, t + 1, diaria=diaria)
+            if diaria:
+                partes.setdefault(nombre, []).append(r)
+            else:
+                fila[nombre] = r
+        filas.append(fila)
+    if diaria:
+        return pd.DataFrame({k: pd.concat(v) for k, v in partes.items()}).sort_index()
+    rets = pd.DataFrame(filas).set_index("mes")
+    rets.index = pd.PeriodIndex(rets.index, freq="M")
+    return rets
+
+
 # ----------------------------------------------------------------------------------------------
 # Paso 3: evaluación (regresiones de factores con errores Newey-West, como coeftest + NeweyWest)
 # ----------------------------------------------------------------------------------------------
@@ -677,6 +788,15 @@ MODELOS_FACTORES = {
     "FF5": ["MKT", "SMB", "HML", "RMW", "CMA"],
     "FF5+MOM": ["MKT", "SMB", "HML", "RMW", "CMA", "MOM"],
     "FF5+MOM+LIQ": ["MKT", "SMB", "HML", "RMW", "CMA", "MOM", "LIQ"],
+}
+# Método 2 con rentabilidades diarias: sin LIQ (solo es mensual) y con una versión de Dimson (factores del día y del
+# día anterior; el alpha es el intercepto), por si algún precio va con retraso respecto a los factores
+MODELOS_FACTORES_DIARIOS = {
+    "FF3+MOM": ["MKT", "SMB", "HML", "MOM"],
+    "FF5": ["MKT", "SMB", "HML", "RMW", "CMA"],
+    "FF5+MOM": ["MKT", "SMB", "HML", "RMW", "CMA", "MOM"],
+    "FF5+MOM Dimson": ["MKT", "SMB", "HML", "RMW", "CMA", "MOM",
+                       "MKT_1", "SMB_1", "HML_1", "RMW_1", "CMA_1", "MOM_1"],
 }
 
 
@@ -703,30 +823,32 @@ def estrellas(p):
     return "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.10 else ""
 
 
-def tabla_alphas(rets, fac, columnas, exceso=True, lags=NW_LAGS):
+def tabla_alphas(rets, fac, columnas, exceso=True, lags=NW_LAGS, modelos=None, escala=1.0):
+    """Alpha (intercepto) de cada cartera con cada modelo de factores. `escala` multiplica el alpha y su error
+    (21 para pasar el alpha diario a % mensual)."""
     filas = []
     for c in columnas:
         fila = {"cartera": c}
-        for mf, vars_ in MODELOS_FACTORES.items():
+        for mf, vars_ in (modelos or MODELOS_FACTORES).items():
             df = pd.concat([rets[c] * 100, fac], axis=1, join="inner").dropna(subset=vars_ + [c])
             y = df[c] - df["RF"] if exceso else df[c]
             r = ols_nw(y.to_numpy(), df[vars_].to_numpy(), lags)
-            fila[mf] = r["coef"][0]
-            fila[f"{mf} (e.e.)"] = r["se"][0]
+            fila[mf] = r["coef"][0] * escala
+            fila[f"{mf} (e.e.)"] = r["se"][0] * escala
             fila[f"{mf} p"] = r["p"][0]
             fila[f"{mf} n"] = r["n"]
         filas.append(fila)
     return pd.DataFrame(filas)
 
 
-def formatear_alphas(t):
+def formatear_alphas(t, modelos=None):
     """Alpha con estrellas y, debajo, su error estándar. Mantiene las columnas 'prueba' y 'tipo' si las hay."""
     out = []
     claves = [c for c in ("prueba", "tipo") if c in t.columns]
     for _, f in t.iterrows():
         a = {**{c: f[c] for c in claves}, "cartera": f["cartera"]}
         b = {**{c: "" for c in claves}, "cartera": ""}
-        for mf in MODELOS_FACTORES:
+        for mf in (modelos or MODELOS_FACTORES):
             a[mf] = f"{f[mf]:.3f}{estrellas(f[f'{mf} p'])}"
             b[mf] = f"({f[f'{mf} (e.e.)']:.3f})"
         out += [a, b]
@@ -1102,8 +1224,10 @@ COLS_ORDENACION = ["alpha (intercept t-stat)", "value added", "R2", "market beta
 
 
 def con_caracteristicas(p, d):
-    """Añade a las predicciones las características que usan las dobles ordenaciones y las ordenaciones simples."""
-    return p.merge(d[["mes", "fundno"] + COLS_ORDENACION], on=["mes", "fundno"], how="left")
+    """Añade a las predicciones las características que usan las dobles ordenaciones y las ordenaciones simples
+    (solo las que aún no tiene, así que se puede llamar más de una vez)."""
+    faltan = [c for c in COLS_ORDENACION if c not in p.columns]
+    return p.merge(d[["mes", "fundno"] + faltan], on=["mes", "fundno"], how="left") if faltan else p
 
 
 def leer_rentabilidades(f):
@@ -1126,18 +1250,20 @@ def larga_corta(rets, corte=10):
                         index=rets.index)
 
 
-def tabla_carteras(rets, fac, corte=10, lags=NW_LAGS, benchmarks=True, inferior=True, ls=None):
+def tabla_carteras(rets, fac, corte=10, lags=NW_LAGS, benchmarks=True, inferior=True, ls=None, modelos=None,
+                   escala=1.0):
     """Alpha de las carteras de cada modelo con los cuatro modelos de factores, en tres bloques: long-only (corte %
     superior; con EW y AW si benchmarks), corte % inferior y larga-corta (superior - inferior)."""
+    kw = {"lags": lags, "modelos": modelos, "escala": escala}
     mods = [m for m in ["gb", "rf", "enet", "ols"] if f"{m}_top{corte}" in rets.columns]
     cols = [f"{m}_top{corte}" for m in mods] + ([b for b in ("ew", "aw") if b in rets.columns] if benchmarks else [])
-    partes = [tabla_alphas(rets, fac, cols, lags=lags).assign(tipo=f"Long-only ({corte} % superior)")]
+    partes = [tabla_alphas(rets, fac, cols, **kw).assign(tipo=f"Long-only ({corte} % superior)")]
     inf = [f"{m}_bottom{corte}" for m in mods if f"{m}_bottom{corte}" in rets.columns]
     if inferior and inf:
-        partes.append(tabla_alphas(rets, fac, inf, lags=lags).assign(tipo=f"{corte} % inferior"))
+        partes.append(tabla_alphas(rets, fac, inf, **kw).assign(tipo=f"{corte} % inferior"))
     ls = larga_corta(rets, corte) if ls is None else ls
     if len(ls.columns):
-        partes.append(tabla_alphas(ls, fac, ls.columns, exceso=False, lags=lags).assign(
+        partes.append(tabla_alphas(ls, fac, ls.columns, exceso=False, **kw).assign(
             tipo=f"Larga-corta ({corte} % superior - {corte} % inferior)"))
     t = pd.concat(partes, ignore_index=True)
     t["cartera"] = t["cartera"].map(nombre_cartera)
@@ -1187,6 +1313,162 @@ def formatear_alpha_mensual(t):
     return pd.DataFrame(out)
 
 
+# ----------------------------------------------------------------------------------------------
+# Pruebas de la tutoría del 13-11-2026 que no reentrenan: método 2 diario, persistencia y aprendizaje por año
+# ----------------------------------------------------------------------------------------------
+def metodo2_diario(p, d, brutas, car, fac_d, prueba, simples=False):
+    """Método 2 con rentabilidades DIARIAS: las mismas carteras (10 % superior, 10 % inferior, larga-corta, EW y AW),
+    pero la regresión sobre los factores se hace con sus rentabilidades diarias (unos 900 días en vez de 43 meses).
+    Alpha diario x 21 = % mensual; Newey-West con 21 retardos. Con `simples`, también las ordenaciones simples."""
+    mods = [m for m in MODELOS if m in p.columns]
+    cols = [(m, "mayor") for m in mods] + (ORDENACIONES_SIMPLES if simples else [])
+    rd = series_basicas(con_caracteristicas(p, d), brutas, car, cols, diaria=True)
+    rd = rd[rd.index <= fac_d.index.max()]
+    kw = {"lags": NW_LAGS_DIARIO, "modelos": MODELOS_FACTORES_DIARIOS, "escala": DIAS_MES}
+    partes = [tabla_carteras(rd, fac_d, **kw).assign(prueba=prueba)]
+    if simples:
+        vs = [v for v, _ in ORDENACIONES_SIMPLES if f"{v}_top10" in rd.columns]
+        ls = pd.DataFrame({f"{v}_top10": rd[f"{v}_top10"] - rd[f"{v}_bottom10"] for v in vs})
+        et = {f"{v}_{s}": (f"Menor {v}" if v == "expense ratio" else f"Mayor {v}") for v in vs for s in ("top10", "bottom10")}
+        t = pd.concat([tabla_alphas(rd, fac_d, [f"{v}_top10" for v in vs], **kw).assign(tipo="Long-only (10 % mejor)"),
+                       tabla_alphas(rd, fac_d, [f"{v}_bottom10" for v in vs], **kw).assign(tipo="10 % peor"),
+                       tabla_alphas(ls, fac_d, ls.columns, exceso=False, **kw).assign(
+                           tipo="Larga-corta (10 % mejor - 10 % peor)")], ignore_index=True)
+        t["cartera"] = t["cartera"].map(et)
+        partes.append(t.assign(prueba="Ordenaciones simples (sin machine learning)"))
+    return pd.concat(partes, ignore_index=True), rd
+
+
+def senales_persistencia(brutas):
+    """Alpha realizado medio de los últimos k meses (incluido t), en % mensual, para k en PERSISTENCIA_MESES. Se
+    exige al menos 2/3 de los k meses con dato."""
+    ra = brutas.pivot(index="mes", columns="fundno", values="realized_alpha") * 100
+    ra = ra.reindex(pd.period_range(ra.index.min(), ra.index.max(), freq="M"))
+    out = None
+    for k in PERSISTENCIA_MESES:
+        col = f"alpha medio {k} m"
+        s = ra.rolling(k, min_periods=int(np.ceil(2 * k / 3))).mean()
+        s.index.name = "mes"
+        s = s.reset_index().melt(id_vars="mes", var_name="fundno", value_name=col).dropna()
+        out = s if out is None else out.merge(s, on=["mes", "fundno"], how="outer")
+    return out
+
+
+def persistencia(preds, brutas, car, fac):
+    """¿Persiste el alpha? Cada mes se ordenan los ETFs (los mismos que usan los modelos) por su alpha medio de los
+    últimos 1, 3, 6 y 12 meses y se forman el 10 % superior, el 10 % inferior y la larga-corta, mantenidos un mes.
+    Se evalúan con los dos métodos y con Fama-MacBeth: cada mes, la pendiente del alpha de t+1 sobre el alpha
+    pasado (qué parte del alpha pasado se repite) y la correlación de rangos. También sin Sector Equity, porque en
+    los sectoriales la persistencia puede ser momentum de industria, que FF5+MOM no recoge."""
+    sen = senales_persistencia(brutas)
+    cols = [f"alpha medio {k} m" for k in PERSISTENCIA_MESES]
+    p = preds[["mes", "fundno", TARGET]].merge(sen, on=["mes", "fundno"], how="left")
+    est = pd.read_csv(DIR_LIMPIOS / "etf_estaticos.csv", usecols=["isin", "grupo_categoria_us"])
+    sector = set(est.loc[est["grupo_categoria_us"] == "Sector Equity", "isin"])
+    m2, m1, fm = [], [], []
+    for universo, pu in [("Todos los ETFs", p), ("Sin Sector Equity", p[~p["fundno"].isin(sector)])]:
+        rets = series_basicas(pu, brutas, car, [(c, "mayor") for c in cols], benchmarks=False)
+        rets = rets[rets.index <= fac["MKT"].last_valid_index()]
+        ls = pd.DataFrame({f"{c}_top10": rets[f"{c}_top10"] - rets[f"{c}_bottom10"] for c in cols})
+        t = pd.concat([tabla_alphas(rets, fac, [f"{c}_top10" for c in cols]).assign(tipo="Long-only (10 % superior)"),
+                       tabla_alphas(rets, fac, [f"{c}_bottom10" for c in cols]).assign(tipo="10 % inferior"),
+                       tabla_alphas(ls, fac, ls.columns, exceso=False).assign(
+                           tipo="Larga-corta (10 % superior - 10 % inferior)")], ignore_index=True)
+        t["cartera"] = t["cartera"].str.replace("_top10", "").str.replace("_bottom10", "")
+        m2.append(t.assign(prueba=universo))
+        q = pu.dropna(subset=[TARGET])
+        for c in cols:
+            filas = []
+            for _, g in q.dropna(subset=[c]).groupby("mes"):
+                y, v = g[TARGET].to_numpy(float) * 100, g[c].to_numpy(float)
+                sup, inf = pesos_top(v, UMBRAL_PRINCIPAL), v < np.quantile(v, 1 - UMBRAL_PRINCIPAL)
+                filas.append({"sup": y[sup].mean(), "inf": y[inf].mean(), "ls": y[sup].mean() - y[inf].mean(),
+                              "pend": np.polyfit(v, y, 1)[0], "ic": stats.spearmanr(v, y).statistic})
+            s = pd.DataFrame(filas)
+            for tipo, k in [("Long-only (10 % superior)", "sup"), ("10 % inferior", "inf"),
+                            ("Larga-corta (10 % superior - 10 % inferior)", "ls")]:
+                r = ols_nw(s[k].to_numpy(), np.empty((len(s), 0)))
+                m1.append({"prueba": universo, "tipo": tipo, "cartera": c, "alpha mensual medio (%)": r["coef"][0],
+                           "e.e.": r["se"][0], "p": r["p"][0], "periodos": len(s)})
+            rp, ri = ols_nw(s["pend"].to_numpy(), np.empty((len(s), 0))), ols_nw(s["ic"].to_numpy(), np.empty((len(s), 0)))
+            fm.append({"universo": universo, "señal": c, "pendiente media (alpha t+1 sobre alpha pasado)": rp["coef"][0],
+                       "t pendiente (NW)": rp["t"][0], "p pendiente": rp["p"][0], "IC de Spearman medio": ri["coef"][0],
+                       "t IC (NW)": ri["t"][0], "% meses IC > 0": 100 * (s["ic"] > 0).mean(), "meses": len(s)})
+    m2 = pd.concat(m2, ignore_index=True)
+    return m2[["prueba"] + [c for c in m2.columns if c != "prueba"]], pd.DataFrame(m1), pd.DataFrame(fm)
+
+
+def aprendizaje_por_anio(preds, escenario):
+    """¿Predicen mejor los modelos a medida que crece la muestra de entrenamiento? Por año de tenencia (2023-2026):
+    R² fuera de muestra, correlación de rangos media y larga-corta del método 1. Y la tendencia de la correlación de
+    rangos mensual (pendiente por año, con t de Newey-West): si aprenden con más datos, debería ser positiva."""
+    p = preds.dropna(subset=[TARGET]).copy()
+    p["año"] = (p["mes"] + 1).apply(lambda x: x.year)
+    filas = []
+    for mod in [m for m in MODELOS if m in p.columns]:
+        ic = p.groupby("mes").apply(lambda g: stats.spearmanr(g[mod], g[TARGET]).statistic)
+        ls = p.groupby("mes").apply(lambda g: 100 * (
+            g.loc[pesos_top(g[mod].to_numpy(), UMBRAL_PRINCIPAL), TARGET].mean()
+            - g.loc[(g[mod] < np.quantile(g[mod], 1 - UMBRAL_PRINCIPAL)).to_numpy(), TARGET].mean()))
+        for anio, g in p.groupby("año"):
+            meses = list(g["mes"].unique())
+            y, f = g[TARGET], g[mod]
+            filas.append({"escenario": escenario, "modelo": NOMBRE[mod], "periodo": str(anio), "meses": len(meses),
+                          "obs. de entrenamiento (media)": g.groupby("mes")["n_train"].first().mean()
+                          if "n_train" in g else np.nan,
+                          "R2 OOS (%)": 100 * (1 - np.sum((y - f) ** 2) / np.sum(y ** 2)),
+                          "IC de Spearman medio": ic.loc[meses].mean(), "% meses IC > 0": 100 * (ic.loc[meses] > 0).mean(),
+                          "larga-corta método 1 (%)": ls.loc[meses].mean(), "t tendencia (NW)": np.nan})
+        r = ols_nw(ic.to_numpy(), (np.arange(len(ic)) / 12)[:, None])
+        filas.append({"escenario": escenario, "modelo": NOMBRE[mod], "periodo": "Tendencia del IC (pendiente por año)",
+                      "meses": len(ic), "IC de Spearman medio": r["coef"][1], "t tendencia (NW)": r["t"][1]})
+    return pd.DataFrame(filas)
+
+
+def tablas_alpha_bruto(resultados, fac):
+    """Alpha neto frente a alpha bruto (antes de comisiones). `resultados`: lista de (nombre, predicciones con su
+    target, comisión mensual de cada fila en decimal, rentabilidades mensuales netas, comisión media de cada cartera,
+    True si el target es bruto). Método 2: la rentabilidad bruta de la cartera es la neta más su comisión media
+    mensual. Método 1: alpha neto = bruto - comisión / 12. Incluye la ordenación simple por comisión (la del
+    principal), para ver qué parte de su señal es la propia comisión."""
+    m2, m1 = [], []
+    for nombre, p, com_fila, rets, com_cart, es_bruto in resultados:
+        cm = com_cart.reindex(index=rets.index, columns=rets.columns)
+        rets_b = rets + cm.fillna(0)
+        for medida, r in [("neto", rets), ("bruto", rets_b)]:
+            m2.append(tabla_carteras(r, fac).assign(prueba=f"{nombre}: alpha {medida}"))
+            if not es_bruto and "simple|expense ratio" in r:
+                a, b = "simple|expense ratio", "simple_inf|expense ratio"
+                ls = pd.DataFrame({a: r[a] - r[b]})
+                t = pd.concat([tabla_alphas(r, fac, [a]).assign(tipo="Long-only (10 % mejor)"),
+                               tabla_alphas(r, fac, [b]).assign(tipo="10 % peor"),
+                               tabla_alphas(ls, fac, [a], exceso=False).assign(
+                                   tipo="Larga-corta (10 % mejor - 10 % peor)")], ignore_index=True)
+                m2.append(t.assign(cartera="Menor expense ratio", prueba=f"Ordenación simple por comisión: alpha {medida}"))
+        neto = p[TARGET] - com_fila if es_bruto else p[TARGET]
+        bruto = p[TARGET] if es_bruto else p[TARGET] + com_fila
+        for medida, y in [("neto", neto), ("bruto", bruto)]:
+            m1.append(alpha_mensual_carteras(p.assign(**{TARGET: y})).assign(prueba=f"{nombre}: alpha {medida}"))
+            if not es_bruto and "expense ratio" in p:
+                q = p.assign(**{TARGET: y}).dropna(subset=[TARGET, "expense ratio"])
+                s = []
+                for _, g in q.groupby("mes"):
+                    v, yy = g["expense ratio"].to_numpy(float), g[TARGET].to_numpy(float) * 100
+                    bar, car_ = v < np.quantile(v, 0.10), v > np.quantile(v, 0.90)
+                    s.append({"sup": yy[bar].mean(), "inf": yy[car_].mean(), "ls": yy[bar].mean() - yy[car_].mean()})
+                s = pd.DataFrame(s)
+                for tipo, k in [("Long-only (10 % mejor)", "sup"), ("10 % peor", "inf"),
+                                ("Larga-corta (10 % mejor - 10 % peor)", "ls")]:
+                    r = ols_nw(s[k].to_numpy(), np.empty((len(s), 0)))
+                    m1.append(pd.DataFrame([{"prueba": f"Ordenación simple por comisión: alpha {medida}", "tipo": tipo,
+                                             "cartera": "Menor expense ratio", "alpha mensual medio (%)": r["coef"][0],
+                                             "e.e.": r["se"][0], "p": r["p"][0], "periodos": len(s)}]))
+    m2 = pd.concat(m2, ignore_index=True)
+    m2 = m2[["prueba"] + [c for c in m2.columns if c != "prueba"]]
+    m1 = pd.concat(m1, ignore_index=True)
+    return m2, m1[["prueba"] + [c for c in m1.columns if c != "prueba"]]
+
+
 ESCENARIOS_EVALUAR = [
     ("cv_5fold", "Five-fold CV aleatoria (como el paper)"), ("con_etf", "Con variables de ETFs (22 predictores)"),
     ("target_sin_media", "Target sin la media del mes"),
@@ -1196,7 +1478,9 @@ ESCENARIOS_EVALUAR = [
     ("alpha_betas", "Alpha y betas sin t-stat"),
     ("rf_1000", "Random forest con 1.000 árboles"),
     ("gb_prof2", "Gradient boosting con profundidad 2"),
-    ("gb_interacciones", "Gradient boosting con profundidad 2 e interacciones rendimiento x actividad")]
+    ("gb_interacciones", "Gradient boosting con profundidad 2 e interacciones rendimiento x actividad"),
+    ("pocas_variables", "Modelo con 5 variables (comisión, alpha pasado, value added, R2, market beta t-stat)"),
+    ("alpha_bruto", "Alpha bruto: target antes de comisiones (método 1 y precisión, en bruto)")]
 
 
 def evaluar():
@@ -1207,7 +1491,9 @@ def evaluar():
     figura1_correlaciones(d)
     car = Carteras("dri")
     preds = con_caracteristicas(leer_predicciones("base"), d)
-    rets, turn, comp = series_carteras(preds, brutas, car)
+    com = comisiones_mensuales(brutas)
+    com_base = {}   # comisión media de cada cartera, para la prueba del alpha bruto
+    rets, turn, comp = series_carteras(preds, brutas, car, comisiones=com, com_out=com_base)
     rets = rets[rets.index <= fac["MKT"].last_valid_index()]  # meses con factores publicados
     ls = larga_corta(rets)
     rets.join(ls).to_csv(SALIDA / "rentabilidades_carteras_base.csv")
@@ -1298,6 +1584,7 @@ def evaluar():
     contr = [contraste_paper(tabla_alphas(rets, fac, top10),
                              tabla_alphas(pd.DataFrame({f"{m}-ols_top10": rets[m] - rets["ols_top10"] for m in top10[:2]}),
                                           fac, [f"{m}-ols_top10" for m in top10[:2]], exceso=False), "Principal")]
+    bruto = []    # (nombre, predicciones, comisión por fila, rentabilidades, comisión por cartera, target bruto)
     for esc, nombre in ESCENARIOS_EVALUAR:
         p = leer_predicciones(esc)
         if p is None:
@@ -1307,6 +1594,16 @@ def evaluar():
         if trimestral:
             r_e = series_carteras_horizonte(p, brutas, car, ESCENARIOS[esc]["horizonte"])
             lags_p = NW_LAGS_TRIM
+        elif ESCENARIOS[esc].get("bruto"):
+            com_e = {}
+            p_c = con_caracteristicas(p, d)
+            r_e, _, _ = series_carteras(p_c, brutas, car, comisiones=com, com_out=com_e)
+            com_e = pd.DataFrame.from_dict(com_e, orient="index")
+            com_e.index = pd.PeriodIndex(com_e.index, freq="M")
+            bruto.append((nombre.split(":")[0], p_c, pd.Series(com.reindex(list(zip(p_c["mes"], p_c["fundno"])))
+                                                               .to_numpy() / 1200, index=p_c.index),
+                          r_e[r_e.index <= fac["MKT"].last_valid_index()], com_e, True))
+            lags_p = NW_LAGS
         else:
             r_e, _, _ = series_carteras(con_caracteristicas(p, d), brutas, car)
             lags_p = NW_LAGS
@@ -1344,8 +1641,8 @@ def evaluar():
     rob.to_csv(SALIDA / "tabla_robustez.csv", index=False)
     rob_f = formatear_alphas(rob)
     rob_f.to_csv(SALIDA / "tabla_robustez_formato.csv", index=False)
-    # Pruebas de la tutoría del 6-11-2026, junto al escenario principal
-    nombres_tut = ["Principal"] + [n for e, n in ESCENARIOS_EVALUAR if e in ESCENARIOS_TUTORIA]
+    # Pruebas de las tutorías del 6-11-2026 y del 13-11-2026, junto al escenario principal
+    nombres_tut = ["Principal"] + [n for e, n in ESCENARIOS_EVALUAR if e in ESCENARIOS_TUTORIA + ESCENARIOS_TUTORIA2]
     tut = rob[rob["prueba"].isin(nombres_tut)]
     tut.to_csv(SALIDA / "tabla_pruebas_tutoria.csv", index=False)
     tut_f = formatear_alphas(tut)
@@ -1366,6 +1663,48 @@ def evaluar():
     q = pd.concat([tabla_alphas(rets, fac, [f"{m}_q{k}" for m in mods_q for k in range(1, 6)]),
                    tabla_alphas(q5q1, fac, q5q1.columns, exceso=False)], ignore_index=True)
     q.to_csv(SALIDA / "tabla_quintiles.csv", index=False)
+
+    # Tutoría del 13-11-2026. (1) Método 2 con rentabilidades diarias
+    fac_d = factores_diarios()
+    diario, rd = metodo2_diario(preds, d, brutas, car, fac_d, "Principal", simples=True)
+    rd.to_csv(SALIDA / "rentabilidades_diarias_base.csv")
+    diario = [diario]
+    for esc, nombre in ESCENARIOS_EVALUAR:
+        if esc in ESCENARIOS_TUTORIA2 and (p := leer_predicciones(esc)) is not None:
+            diario.append(metodo2_diario(p, d, brutas, car, fac_d, nombre)[0])
+    diario = pd.concat(diario, ignore_index=True)
+    diario = diario[["prueba"] + [c for c in diario.columns if c != "prueba"]]
+    diario.to_csv(SALIDA / "tabla_metodo2_diario.csv", index=False)
+    diario_f = formatear_alphas(diario, MODELOS_FACTORES_DIARIOS)
+    diario_f.to_csv(SALIDA / "tabla_metodo2_diario_formato.csv", index=False)
+    log(f"Método 2 diario: {len(rd)} días ({rd.index.min():%Y-%m-%d} a {rd.index.max():%Y-%m-%d})")
+    # (2) Persistencia del alpha
+    pers2, pers1, pers_fm = persistencia(preds, brutas, car, fac)
+    pers2.to_csv(SALIDA / "tabla_persistencia.csv", index=False)
+    pers2_f = formatear_alphas(pers2)
+    pers2_f.to_csv(SALIDA / "tabla_persistencia_formato.csv", index=False)
+    pers1.to_csv(SALIDA / "tabla_persistencia_metodo1.csv", index=False)
+    pers1_f = formatear_alpha_mensual(pers1)
+    pers_fm.to_csv(SALIDA / "tabla_persistencia_fama_macbeth.csv", index=False)
+    # (3) Aprendizaje por año: ¿mejoran las predicciones al crecer la muestra?
+    apr = [aprendizaje_por_anio(preds, "Principal")]
+    for esc, nombre in ESCENARIOS_EVALUAR:
+        if esc in ESCENARIOS_TUTORIA2 and (p := leer_predicciones(esc)) is not None:
+            apr.append(aprendizaje_por_anio(p, nombre))
+    apr = pd.concat(apr, ignore_index=True)
+    apr.to_csv(SALIDA / "tabla_aprendizaje_por_anio.csv", index=False)
+    # (4) Alpha neto frente a bruto (antes de comisiones)
+    com_b = pd.DataFrame.from_dict(com_base, orient="index")
+    com_b.index = pd.PeriodIndex(com_b.index, freq="M")
+    com_fila = pd.Series(com.reindex(list(zip(preds["mes"], preds["fundno"]))).to_numpy() / 1200, index=preds.index)
+    br2, br1 = tablas_alpha_bruto([("Principal", preds, com_fila, rets, com_b, False)] + bruto, fac)
+    br2.to_csv(SALIDA / "tabla_alpha_bruto_metodo2.csv", index=False)
+    br2_f = formatear_alphas(br2)
+    br2_f.to_csv(SALIDA / "tabla_alpha_bruto_metodo2_formato.csv", index=False)
+    br1.to_csv(SALIDA / "tabla_alpha_bruto_metodo1.csv", index=False)
+    br1_f = formatear_alpha_mensual(br1)
+    log("Pruebas de la tutoría del 13-11-2026: método 2 diario, persistencia, aprendizaje por año y alpha bruto")
+
     hip = hiperparametros_elegidos()
     exportar_excel({"Tabla 3": formatear_alphas(t3), "Tabla 4": formatear_alphas(t4), "Tabla 5": t5.round(3),
                     "Tabla 6": formatear_alphas(t6), "Ordenaciones simples": formatear_alphas(ts),
@@ -1373,6 +1712,10 @@ def evaluar():
                     "Robustez": rob_f, "Robustez (datos)": rob.round(4),
                     "Quintiles": formatear_alphas(q), "Precisión predictiva": prec.round(4),
                     "Contraste paper": contr.round(4), "Hiperparámetros": hip,
+                    "Método 2 diario": diario_f, "Persistencia (método 2)": pers2_f,
+                    "Persistencia (método 1)": pers1_f, "Persistencia (Fama-MacBeth)": pers_fm.round(4),
+                    "Aprendizaje por año": apr.round(4), "Alpha bruto (método 2)": br2_f,
+                    "Alpha bruto (método 1)": br1_f,
                     "Rentabilidades": rets.join(ls).reset_index().assign(mes=lambda x: x["mes"].astype(str))})
     log("Evaluación terminada")
 

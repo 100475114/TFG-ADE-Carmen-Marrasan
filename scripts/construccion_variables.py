@@ -808,6 +808,13 @@ def main():
     # Primer mes con predictores y target completos
     log(f"\n## 6. Panel final\n- Filas (ETF-mes elegibles): {len(bruto):,}; meses: {bruto['mes'].min()} a "
         f"{bruto['mes'].max()}; con target: {int(bruto['target'].notna().sum()):,}")
+    # Número de ETFs distintos del panel (Tabla 3.1 de la memoria)
+    n_etf = bruto["isin"].nunique()
+    n_etf_target = bruto.loc[bruto["target"].notna(), "isin"].nunique()
+    log(f"- ETFs distintos en el panel (elegibles al menos un mes): {n_etf:,}; con al menos un mes con target: "
+        f"{n_etf_target:,}")
+    control["ETFs elegibles al menos un mes"] = n_etf
+    control["ETFs con al menos un mes con target"] = n_etf_target
 
     # ------------------------------------------------------------------ 7. Estandarización e imputación
     estand = bruto.copy()

@@ -31,6 +31,7 @@
 
 ## 6. Panel final
 - Filas (ETF-mes elegibles): 17,042; meses: 2021-01 a 2026-08; con target: 16,513
+- ETFs distintos en el panel (elegibles al menos un mes): 578; con al menos un mes con target: 569
 
 ## 7. Estandarización cross-sectional y missing = 0 (como el paper)
 - % de missing por característica antes de imputar: turnover 11.7%, value added 11.7%, expense ratio 11.6%, volatilidad flows 2.7%, spread medio 0.2%, flows 0.1%, TNA 0.1%
@@ -67,3 +68,5 @@
 | ETF-mes con DRI en el mes pero dados de baja antes del cierre (excluidos) | 155 |
 | ETF-mes elegibles con expense ratio del folleto | 0 |
 | ETF-mes elegibles sin expense ratio (missing -> 0) | 1,973 |
+| ETFs elegibles al menos un mes | 578 |
+| ETFs con al menos un mes con target | 569 |
